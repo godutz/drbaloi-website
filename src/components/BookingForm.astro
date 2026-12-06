@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import settings from '../data/settings.json';
 const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.order - b.data.order);
 ---
-<form class="form" data-booking data-endpoint={settings.formEndpoint} data-email={settings.email} data-phone={settings.phone} novalidate>
+<form class="form" data-booking data-endpoint={settings.formEndpoint} data-email={settings.email} data-phone={settings.phone} data-wa={settings.whatsapp} novalidate>
   <div class="form__row">
     <label class="field"><span>Nume și prenume *</span><input name="nume" autocomplete="name" required /></label>
     <label class="field"><span>Telefon *</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required /></label>
@@ -26,9 +26,11 @@ const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.ord
     <span>Sunt de acord cu prelucrarea datelor conform <a href="/politica-de-confidentialitate" target="_blank">politicii de confidențialitate</a>. *</span>
   </label>
   <div class="form__actions">
-    <button class="btn" type="submit">Trimite solicitarea <Icon name="arrow" size={18} /></button>
+    {settings.whatsapp && <button class="btn btn--wa" type="submit" value="whatsapp"><Icon name="whatsapp" size={20} /> Trimite pe WhatsApp</button>}
+    <button class={settings.whatsapp ? 'btn btn--ghost' : 'btn'} type="submit" value="email"><Icon name="mail" size={18} /> Trimite pe e-mail</button>
     {settings.bookingUrl && <a class="link-arrow" href={settings.bookingUrl} target="_blank" rel="noopener">sau programează-te online <Icon name="arrow" /></a>}
   </div>
+  <p class="form__hint">Mesajul se deschide gata completat în WhatsApp sau în aplicația de e-mail; vă răspundem personal cât mai repede.</p>
   <p class="form__status" role="status" aria-live="polite" data-status></p>
 </form>
 <style>
@@ -42,7 +44,10 @@ const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.ord
   .field [aria-invalid='true'] { border-color: #c64b4b; }
   .consent { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; color: var(--ink-soft); }
   .consent input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--brand); flex: none; }
-  .form__actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .form__actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn--wa { background: #1fa855; border-color: #1fa855; }
+  .btn--wa:hover { background: #178a45; border-color: #178a45; }
+  .form__hint { margin: -6px 0 0; font-size: .88rem; color: var(--ink-soft); }
   .form__status { margin: 0; font-weight: 600; min-height: 1.4em; }
   .form__status.is-ok { color: var(--success); } .form__status.is-err { color: #c64b4b; }
 </style>
@@ -52,6 +57,7 @@ const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.ord
     const say = (msg: string, ok: boolean) => { status.textContent = msg; status.className = 'form__status ' + (ok ? 'is-ok' : 'is-err'); };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const via = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value || 'email';
       let valid = true;
       form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
         const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim();
@@ -62,8 +68,13 @@ const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.ord
       const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
       if (data._gotcha) return;
       const endpoint = form.dataset.endpoint;
-      if (!endpoint) {
-        const body = `Nume: ${data.nume}\nTelefon: ${data.telefon}\nE-mail: ${data.email}\nTratament: ${data.tratament || 'Consultație'}\n\n${data.mesaj}`;
+      const body = `Nume: ${data.nume}\nTelefon: ${data.telefon}\nE-mail: ${data.email}\nTratament: ${data.tratament || 'Consultație'}\n\n${data.mesaj}`;
+      if (via === 'whatsapp' && form.dataset.wa) {
+        const text = `Bună ziua! Aș dori o programare.\n\n${body}`.trim();
+        window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        return say('Se deschide WhatsApp cu mesajul completat – apăsați Trimite acolo.', true);
+      }
+      if (!endpoint || via === 'email') {
         window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Programare de pe site – ' + data.nume)}&body=${encodeURIComponent(body)}`;
         return say('Se deschide aplicația de e-mail pentru a trimite solicitarea.', true);
       }

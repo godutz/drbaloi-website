@@ -68,7 +68,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       </ul>
       <div class="mobile__actions">
         <a class="btn" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={18} /> {settings.phone}</a>
-        <a class="btn btn--ghost" href="/contact#programare">Cere o programare</a>
+        {settings.whatsapp ? <a class="btn btn--ghost" href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Scrie-ne pe WhatsApp</a> : <a class="btn btn--ghost" href="/contact#programare">Cere o programare</a>}
       </div>
     </nav>
   </div>

@@ -19,7 +19,7 @@ Nu folosim site-ul pentru a colecta date medicale. Vă rugăm să nu transmiteț
 
 Nu vindem și nu închiriem datele dumneavoastră. Datele transmise prin formular pot fi procesate de furnizorul tehnic care livrează mesajele în căsuța noastră de e-mail și de furnizorul de găzduire al site-ului, în calitate de persoane împuternicite, doar în scopurile descrise mai sus.
 
-Dacă alegeți să vă programați prin platforma online de programări sau să vizualizați harta Google ori videoclipurile YouTube integrate, se aplică și politicile de confidențialitate ale acestor furnizori.
+Dacă alegeți să ne scrieți pe WhatsApp sau să vizualizați harta Google ori videoclipurile YouTube integrate, se aplică și politicile de confidențialitate ale acestor furnizori (WhatsApp / Meta, Google).
 
 ## Cât timp păstrăm datele
 

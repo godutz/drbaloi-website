@@ -50,6 +50,7 @@ collections:
           - { name: addressCity, label: Localitate, widget: string }
           - { name: mapsUrl, label: Link Google Maps, widget: string }
           - { name: mapEmbed, label: Link hartă încorporată, widget: string }
+          - { name: whatsapp, label: "WhatsApp (număr în format internațional, fără + și spații, ex. 40771574378)", widget: string, required: false }
           - { name: bookingUrl, label: Link programare online (opțional), widget: string, required: false }
           - { name: formEndpoint, label: Endpoint formular (Formspree / Web3Forms; gol = trimite prin e-mail), widget: string, required: false }
           - name: hours
