@@ -4,7 +4,7 @@ backend:
   name: github
   repo: godutz/drbaloi-website
   branch: main
-  base_url: https://sveltia-cms-auth.EXAMPLE.workers.dev   # TODO: URL-ul worker-ului de autentificare
+  base_url: https://drbaloi-cms-auth.godutz.workers.dev   # TODO: URL-ul worker-ului de autentificare
 
 locale: ro
 site_url: https://www.doctorbaloi.ro
