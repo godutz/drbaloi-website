@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import settings from '../data/settings.json';
+
+const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.order - b.data.order);
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const nav = [
+  { href: '/despre-noi', label: 'Despre noi' },
+  { href: '/echipa', label: 'Echipa' },
+  { href: '/tratamente', label: 'Tratamente', children: tratamente.map((t) => ({ href: `/tratamente/${t.id}`, label: t.data.title, icon: t.data.icon })) },
+  { href: '/tehnologii', label: 'Tehnologii' },
+  { href: '/cazuri', label: 'Cazuri' },
+  { href: '/tarife', label: 'Tarife' },
+  { href: '/articole', label: 'Articole' },
+  { href: '/contact', label: 'Contact' },
+];
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span class="topbar__item"><Icon name="pin" size={16} /> {settings.address}, {settings.addressCity}</span>
+    <span class="topbar__item topbar__hours"><Icon name="clock" size={16} /> L–V {settings.hours[0].time}</span>
+    <a class="topbar__item topbar__phone" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={16} /> {settings.phone}</a>
+  </div>
+</div>
+<header class="header" data-header>
+  <div class="container header__inner">
+    <Logo />
+    <nav class="nav" aria-label="Navigare principală">
+      <ul class="nav__list">
+        {nav.map((item) => (
+          <li class:list={['nav__item', { 'has-children': item.children }]}>
+            <a href={item.href} class:list={['nav__link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            {item.children && (
+              <div class="mega">
+                <ul class="mega__grid">
+                  {item.children.map((c) => (
+                    <li><a href={c.href} class="mega__link"><span class="mega__icon"><Icon name={c.icon} size={20} /></span>{c.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--sm" href="/contact#programare"><Icon name="calendar" size={18} /> Programare</a>
+      <button class="burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mobile-nav" data-burger>
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile-nav" hidden data-mobile>
+    <nav class="container" aria-label="Navigare mobilă">
+      <ul>
+        <li><a href="/">Acasă</a></li>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+            {item.children && (
+              <ul class="mobile__sub">{item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="mobile__actions">
+        <a class="btn" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={18} /> {settings.phone}</a>
+        <a class="btn btn--ghost" href="/contact#programare">Programează-te online</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topbar { background: var(--ink); color: #b9c2d6; font-size: .82rem; }
+  .topbar__inner { display: flex; gap: 28px; justify-content: flex-end; align-items: center; min-height: 40px; }
+  .topbar__item { display: inline-flex; align-items: center; gap: 8px; }
+  .topbar__item :global(svg) { color: #9fb5ef; }
+  .topbar__phone { color: #fff; font-weight: 700; text-decoration: none; }
+  .topbar__phone:hover { color: #9fb5ef; }
+  @media (max-width: 720px) { .topbar__item:not(.topbar__phone) { display: none; } .topbar__inner { justify-content: center; } }
+
+  .header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 92%); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+  .header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px -18px rgb(19 32 61 / 40%); }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; }
+  .nav__list { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav__item { position: relative; }
+  .nav__link { display: block; padding: 10px 12px; font-size: .93rem; font-weight: 600; color: var(--ink); text-decoration: none; border-radius: 999px; transition: color .2s, background .2s; }
+  .nav__link:hover { color: var(--brand); }
+  .nav__link.is-active { color: var(--brand); background: var(--brand-tint); }
+  .has-children > .nav__link::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+  .mega { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 8px); padding-top: 12px; opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
+  .has-children:hover .mega, .has-children:focus-within .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .mega__grid { list-style: none; margin: 0; padding: 14px; display: grid; grid-template-columns: repeat(2, 240px); gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+  .mega__link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: var(--ink); font-weight: 600; font-size: .93rem; text-decoration: none; }
+  .mega__link:hover { background: var(--cream); color: var(--brand); }
+  .mega__icon { width: 38px; height: 38px; border-radius: 10px; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; flex: none; }
+  .header__cta { display: flex; align-items: center; gap: 10px; }
+  .burger { display: none; background: none; border: 0; padding: 8px; color: var(--ink); cursor: pointer; }
+  .mobile { border-top: 1px solid var(--line); background: #fff; max-height: calc(100vh - 124px); overflow: auto; }
+  .mobile ul { list-style: none; margin: 0; padding: 0; }
+  .mobile > nav > ul > li > a { display: block; padding: 14px 0; font-family: var(--font-display); font-size: 1.3rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .mobile__sub { padding: 6px 0 12px 14px !important; display: grid; gap: 2px; }
+  .mobile__sub a { display: block; padding: 6px 0; color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+  .mobile__actions { display: grid; gap: 10px; padding: 24px 0 32px; }
+  @media (max-width: 1180px) {
+    .nav { display: none; }
+    .burger { display: inline-flex; }
+  }
+  @media (max-width: 480px) { .header__cta .btn { display: none; } .header__inner { min-height: 72px; } }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const mobile = document.querySelector<HTMLElement>('[data-mobile]');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  burger?.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!open));
+    burger.setAttribute('aria-label', open ? 'Deschide meniul' : 'Închide meniul');
+    if (mobile) mobile.hidden = open;
+    document.documentElement.style.overflow = open ? '' : 'hidden';
+  });
+</script>

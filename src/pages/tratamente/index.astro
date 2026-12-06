@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TreatmentCard from '../../components/TreatmentCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Tratamente stomatologice" description="Implantologie, estetică dentară, profilaxie, chirurgie, endodonție la microscop, pedodonție, parodontologie și protetică dentară în Timișoara.">
+  <PageHero eyebrow="Tratamente" title="Tratamente pentru întreaga familie" lead="Un plan de tratament personalizat pentru fiecare pacient, tehnologii moderne și o echipă medicală cu vastă experiență." crumbs={[{ label: 'Tratamente' }]} />
+  <section class="section" style="padding-top:24px">
+    <div class="container grid grid-4">
+      {tratamente.map((t, i) => <TreatmentCard href={`/tratamente/${t.id}`} title={t.data.title} tagline={t.data.tagline} icon={t.data.icon} cover={t.data.cover} index={i} />)}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

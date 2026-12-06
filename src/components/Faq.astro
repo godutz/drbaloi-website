@@ -1,0 +1,32 @@
+---
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+<div class="faq">
+  {items.map((item, i) => (
+    <details class="faq__item" open={i === 0}>
+      <summary><span>{item.q}</span><i aria-hidden="true"></i></summary>
+      <div class="faq__answer"><p>{item.a}</p></div>
+    </details>
+  ))}
+</div>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<style>
+  .faq { display: grid; gap: 12px; }
+  .faq__item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); transition: box-shadow .3s, border-color .3s; }
+  .faq__item[open] { box-shadow: var(--shadow); border-color: transparent; }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 26px; cursor: pointer; font-weight: 700; color: var(--ink); font-size: 1.04rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary i { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-tint); transition: background .3s, transform .3s var(--ease); }
+  summary i::before, summary i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.8px; background: var(--brand); transform: translate(-50%, -50%); }
+  summary i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s var(--ease); }
+  .faq__item[open] summary i { background: var(--brand); transform: rotate(180deg); }
+  .faq__item[open] summary i::before, .faq__item[open] summary i::after { background: #fff; }
+  .faq__item[open] summary i::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .faq__answer { padding: 0 26px 24px; color: var(--ink-soft); }
+  .faq__answer p { margin: 0; }
+</style>

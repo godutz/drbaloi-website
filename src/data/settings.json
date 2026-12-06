@@ -1,0 +1,27 @@
+{
+  "clinicName": "Clinica Dr. Băloi",
+  "tagline": "Clinică stomatologică",
+  "city": "Timișoara",
+  "phone": "0771-574-378",
+  "phoneHref": "+40771574378",
+  "email": "doctor.andrabaloi@gmail.com",
+  "address": "Str. Constructorilor, nr. 16, sc. B, parter",
+  "addressCity": "Timișoara",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Str.+Constructorilor+16+Timi%C8%99oara",
+  "mapEmbed": "https://www.google.com/maps?q=Str.+Constructorilor+16,+Timi%C8%99oara&output=embed",
+  "bookingUrl": "https://endobaloi.smartgo.ro/contact",
+  "formEndpoint": "",
+  "hours": [
+    { "days": "Luni – Vineri", "time": "08:00 – 20:00" },
+    { "days": "Sâmbătă", "time": "11:00 – 16:00 (doar cu programare)" },
+    { "days": "Duminică", "time": "Închis" }
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com",
+    "facebook": "https://www.facebook.com",
+    "youtube": "https://www.youtube.com"
+  },
+  "since": "2009",
+  "seoTitle": "Clinica Dr. Băloi – clinică stomatologică în Timișoara",
+  "seoDescription": "Clinica stomatologică Dr. Băloi din Timișoara: implantologie, estetică dentară, endodonție la microscop, pedodonție, profilaxie și protetică. Programează-te la 0771-574-378."
+}

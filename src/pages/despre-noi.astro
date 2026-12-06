@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ConsentEmbed from '../components/ConsentEmbed.astro';
+import d from '../data/despre.json';
+---
+<Base title="Despre noi" description="Clinica stomatologică Dr. Băloi din Timișoara – din 2009 creăm zâmbete perfecte, complete și sănătoase, într-un ambient modern și relaxant.">
+  <PageHero eyebrow="Despre noi" title={d.subtitle} lead={d.intro[0]} image={d.gallery[0]} crumbs={[{ label: 'Despre noi' }]} />
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        {d.intro.slice(1).map((p) => <p class="lead">{p}</p>)}
+      </div>
+      <div class="words reveal">
+        <h2 class="words__title">{d.wordsTitle}</h2>
+        <ul>{d.words.map((w) => <li>{w}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Povestea noastră</span>
+        <h2>Devotament și pasiune, încă din 2009</h2>
+        {d.story.split('\n\n').map((p) => <p class="lead" style="color:#c9d0e0">{p}</p>)}
+      </div>
+      <div class="pillars">
+        {d.pillars.map((p, i) => (
+          <article class="pillar reveal"><span>{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center"><span class="eyebrow">Clinica</span><h2>Un ambient modern și relaxant</h2></div>
+      <div class="gallery">{d.gallery.map((src) => <div class="gallery__item reveal"><img src={src} alt="Clinica Dr. Băloi" loading="lazy" /></div>)}</div>
+    </div>
+  </section>
+
+  {d.videos.length > 0 && (
+    <section class="section section--cream">
+      <div class="container">
+        <div class="section-head section-head--center"><span class="eyebrow">Video</span><h2>Lumea stomatologiei noastre</h2></div>
+        <div class="videos">{d.videos.map((id) => <ConsentEmbed kind="video" src={`https://www.youtube-nocookie.com/embed/${id}`} title="Video Clinica Dr. Băloi" poster={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand title={d.closing} text="Vă vom întâmpina cu toate aceste concepte." />
+</Base>
+<style>
+  .words { padding: clamp(28px, 4vw, 48px); background: var(--brand-tint); border-radius: var(--radius-lg); }
+  .words__title { font-size: 1.4rem; }
+  .words ul { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .words li { padding: 10px 20px; background: #fff; border-radius: 999px; font-family: var(--font-display); font-size: 1.2rem; color: var(--ink); }
+  .words li:nth-child(odd) { font-style: italic; color: var(--brand); }
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+  .pillar { padding: 32px; border: 1px solid rgb(255 255 255 / 12%); border-radius: var(--radius-lg); background: rgb(255 255 255 / 3%); }
+  .pillar span { font-family: var(--font-display); color: #9fb5ef; font-size: 1.2rem; }
+  .pillar h3 { margin: 14px 0 10px; }
+  .pillar p { margin: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .gallery__item { border-radius: var(--radius); overflow: hidden; aspect-ratio: 3/4; background: var(--sand); }
+  .gallery__item:nth-child(even) { transform: translateY(32px); }
+  .gallery__item img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  .videos { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .videos > :global(*) { width: min(100%, 340px); }
+</style>

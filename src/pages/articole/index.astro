@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { slugify } from '../../lib/utils';
+const articole = (await getCollection('articole', (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const cats = [...new Set(articole.map((a) => a.data.category))];
+---
+<Base title="Articole despre sănătatea dentară" description="Sfaturi și informații corecte despre sănătatea orală, de la medicii Clinicii Dr. Băloi din Timișoara.">
+  <PageHero eyebrow="Articole" title="Informațiile corecte de care, cu siguranță, vei avea nevoie" crumbs={[{ label: 'Articole' }]}>
+    {cats.length > 0 && <ul class="cats"><li><a href="/articole" class="is-on">Toate articolele</a></li>{cats.map((c) => <li><a href={`/articole/${slugify(c)}`}>{c}</a></li>)}</ul>}
+  </PageHero>
+  <section class="section" style="padding-top:24px">
+    <div class="container grid grid-3">
+      {articole.map((a) => <ArticleCard href={`/articole/${a.id}`} title={a.data.title} excerpt={a.data.excerpt} cover={a.data.cover} category={a.data.category} date={a.data.date} />)}
+    </div>
+  </section>
+</Base>
+<style>
+  .cats { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cats a { display: inline-block; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: .9rem; text-decoration: none; }
+  .cats a:hover, .cats a.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+</style>

@@ -1,0 +1,24 @@
+---
+interface Props { name: string; role: string; photo?: string; specialties?: string[] }
+const { name, role, photo, specialties = [] } = Astro.props;
+---
+<article class="team reveal">
+  <div class="team__photo">{photo && <img src={photo} alt={name} loading="lazy" />}</div>
+  <div class="team__body">
+    <h3>{name}</h3>
+    <p>{role}</p>
+    {specialties.length > 0 && <ul class="team__tags">{specialties.map((s) => <li>{s}</li>)}</ul>}
+    <a class="link-arrow" href="/contact#programare">Programare</a>
+  </div>
+</article>
+<style>
+  .team { background: #fff; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); }
+  .team__photo { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--brand-tint), var(--sand)); overflow: hidden; }
+  .team__photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
+  .team:hover .team__photo img { transform: scale(1.03); }
+  .team__body { padding: 24px 26px 28px; }
+  .team__body h3 { margin-bottom: .25em; }
+  .team__body p { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
+  .team__tags { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .team__tags li { font-size: .76rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--brand-tint); color: var(--brand); }
+</style>

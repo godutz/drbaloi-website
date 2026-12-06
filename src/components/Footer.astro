@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import settings from '../data/settings.json';
+const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+const social = Object.entries(settings.social).filter(([, url]) => url);
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo light />
+      <p>Clinică stomatologică în Timișoara. Creăm zâmbete complete și sănătoase încă din {settings.since}.</p>
+      <div class="footer__social">
+        {social.map(([name, url]) => (
+          <a href={url} target="_blank" rel="noopener" aria-label={name}><Icon name={name} size={20} /></a>
+        ))}
+      </div>
+    </div>
+    <div>
+      <h3>Tratamente</h3>
+      <ul>{tratamente.map((t) => <li><a href={`/tratamente/${t.id}`}>{t.data.title}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>Clinică</h3>
+      <ul>
+        <li><a href="/despre-noi">Despre noi</a></li>
+        <li><a href="/echipa">Echipa</a></li>
+        <li><a href="/tehnologii">Tehnologii</a></li>
+        <li><a href="/cazuri">Cazuri</a></li>
+        <li><a href="/tarife">Tarife</a></li>
+        <li><a href="/articole">Articole</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer__contact">
+      <h3>Contact</h3>
+      <a href={`tel:${settings.phoneHref}`} class="footer__phone">{settings.phone}</a>
+      <a href={`mailto:${settings.email}`}>{settings.email}</a>
+      <a href={settings.mapsUrl} target="_blank" rel="noopener">{settings.address},<br />{settings.addressCity}</a>
+      <dl class="footer__hours">
+        {settings.hours.map((h) => (<><dt>{h.days}</dt><dd>{h.time}</dd></>))}
+      </dl>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {year} {settings.clinicName}. Toate drepturile rezervate.</span>
+    <nav aria-label="Legal">
+      <a href="/termeni-si-conditii">Termeni și condiții</a>
+      <a href="/politica-de-confidentialitate">Confidențialitate</a>
+      <a href="/politica-cookie">Cookie-uri</a>
+      <button type="button" data-cookie-open>Setări cookie-uri</button>
+      <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC</a>
+    </nav>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--ink); color: #aab3c8; padding: clamp(64px, 8vw, 96px) 0 0; font-size: .95rem; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 48px; }
+  @media (max-width: 980px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
+  .footer h3 { color: #fff; font-family: var(--font-body); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin-bottom: 1.2em; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55em; }
+  .footer a { color: #aab3c8; text-decoration: none; }
+  .footer a:hover { color: #fff; }
+  .footer__brand p { margin: 1.4em 0; max-width: 34ch; }
+  .footer__social { display: flex; gap: 10px; }
+  .footer__social a { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 16%); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+  .footer__social a:hover { background: var(--brand); border-color: var(--brand); }
+  .footer__contact { display: flex; flex-direction: column; gap: .6em; }
+  .footer__phone { font-family: var(--font-display); font-size: 1.6rem; color: #fff !important; }
+  .footer__hours { display: grid; grid-template-columns: auto 1fr; gap: .3em 1em; margin: .8em 0 0; font-size: .88rem; }
+  .footer__hours dt { color: #fff; font-weight: 600; } .footer__hours dd { margin: 0; }
+  .footer__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 64px; padding: 26px 0 30px; border-top: 1px solid rgb(255 255 255 / 10%); font-size: .84rem; }
+  .footer__bottom nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  .footer__bottom button { background: none; border: 0; padding: 0; font: inherit; color: #aab3c8; cursor: pointer; }
+  .footer__bottom button:hover { color: #fff; }
+</style>

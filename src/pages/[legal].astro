@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+export async function getStaticPaths() {
+  return (await getCollection('pagini')).map((entry) => ({ params: { legal: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.seo?.title || entry.data.title} description={entry.data.seo?.description || `${entry.data.title} – Clinica Dr. Băloi`}>
+  <PageHero title={entry.data.title} crumbs={[{ label: entry.data.title }]}>
+    {entry.data.updated && <p class="lead">Ultima actualizare: {entry.data.updated}</p>}
+  </PageHero>
+  <section class="section" style="padding-top:32px"><div class="container--narrow prose"><Content /></div></section>
+</Base>

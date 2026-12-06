@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+export async function getStaticPaths() {
+  const all = (await getCollection('tehnologii')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const others = all.filter((t) => t.id !== entry.id);
+---
+<Base title={entry.data.seo?.title || entry.data.title} description={entry.data.seo?.description || entry.data.excerpt} image={entry.data.cover}>
+  <PageHero eyebrow="Tehnologii" title={entry.data.title} lead={entry.data.excerpt} image={entry.data.cover} crumbs={[{ href: '/tehnologii', label: 'Tehnologii' }, { label: entry.data.title }]} />
+  <section class="section" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="container--narrow prose"><Content /></div>
+  </section>
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Alte tehnologii</span><h2>Echipamentele clinicii</h2></div>
+      <ul class="chips">{others.map((t) => <li><a href={`/tehnologii/${t.id}`}>{t.data.title} <Icon name="arrow" size={16} /></a></li>)}</ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 700; text-decoration: none; }
+  .chips a:hover { border-color: var(--brand); color: var(--brand); }
+</style>

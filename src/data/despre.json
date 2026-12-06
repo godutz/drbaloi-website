@@ -1,0 +1,25 @@
+{
+  "title": "Despre noi",
+  "subtitle": "Un ambient modern și relaxant, în care veți uita de frica de dentist",
+  "intro": [
+    "Acum puteți face cunoștință cu echipa clinicii stomatologice Dr. Băloi, într-un ambient modern, relaxant, în care veți uita de frica, teama, anxietatea îndreptate către medicul stomatolog și procedurile realizate în cabinet.",
+    "Echipa noastră tânără este pregătită să vă ofere servicii de înaltă calitate, de care să profitați pentru un timp îndelungat. Zâmbetul este accesoriul pe care toți îl merităm, dar, pentru a putea beneficia de estetică deosebită și sănătate orală, avem nevoie să acordăm atenție îngrijirii dentare.",
+    "Nevoile și dorințele individuale ale oricărui pacient sunt înțelese pe deplin! Ne dorim să construim o relație strânsă cu fiecare pacient care pășește în clinica noastră și să oferim rezultatele așteptate. În definitiv, dovada muncii noastre va rămâne pe zâmbetele acestora!"
+  ],
+  "wordsTitle": "Care ar fi cele câteva cuvinte care ar putea descrie Clinica Dr. Băloi? Nimic mai simplu!",
+  "words": ["Modernitate", "Profesionalism", "Mediu aseptic", "Confort", "Siguranță", "Pasiune"],
+  "story": "Și pentru că am ajuns în acest punct, vrem să punem accent pe Devotament și Pasiune, două elemente care au dat viață conceptelor ce stau la baza lumii stomatologice Dr. Băloi, încă din 2009, din dorința domnului doctor Andrei Băloi de a crea zâmbete perfecte, complete și sănătoase.\n\nDevotamentul și Pasiunea au demonstrat, de-a lungul timpului, că putem în permanență să evoluăm, să ne perfecționăm tehnicile și să punem la dispoziția pacienților tehnologii avansate, moderne, care ne pot aduce mai aproape de rezultate de succes.",
+  "pillars": [
+    { "title": "Scopul nostru", "text": "Să construim zâmbetele mult visate de cei care au încredere în noi și în serviciile pe care le oferim." },
+    { "title": "Misiunea noastră", "text": "Să oferim rezultate de excepție, să punem bazele unui cadru modern, avansat, de care pacienții noștri să se bucure în timpul procedurilor." },
+    { "title": "Valorile noastre", "text": "Responsabilitate, înțelegere, respect, empatie, disciplină, sinceritate și perseverență – conturate încă de la început și evoluate odată cu experiența și munca zilnică." }
+  ],
+  "closing": "Iată, așadar, lumea stomatologiei noastre! Solicitați o programare chiar astăzi, iar noi vă vom întâmpina cu toate aceste concepte!",
+  "gallery": [
+    "/images/uploads/6sfIMvgY_1656589989.jpg",
+    "/images/uploads/Xt8YsUgw_1656589991.jpg",
+    "/images/uploads/kae2QNFO_1656590067.jpg",
+    "/images/uploads/zyU5egnh_1656590113.jpg"
+  ],
+  "videos": ["UzyDeZbb6XI", "f3AsLkEaBaM"]
+}

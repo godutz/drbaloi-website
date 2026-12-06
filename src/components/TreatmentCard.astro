@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; title: string; tagline: string; icon: string; cover?: string; index?: number }
+const { href, title, tagline, icon, cover, index } = Astro.props;
+---
+<a class="tcard card reveal" href={href}>
+  <div class="card__media">{cover && <img src={cover} alt={title} loading="lazy" />}</div>
+  <div class="card__body">
+    <span class="tcard__icon"><Icon name={icon} size={22} /></span>
+    {index !== undefined && <span class="tcard__num">{String(index + 1).padStart(2, '0')}</span>}
+    <h3>{title}</h3>
+    <p>{tagline}</p>
+    <span class="card__foot link-arrow">Află mai multe <Icon name="arrow" /></span>
+  </div>
+</a>
+<style>
+  .tcard .card__body { position: relative; padding-top: 40px; }
+  .tcard__icon { position: absolute; left: 24px; top: 0; width: 52px; height: 52px; border-radius: 16px; background: #fff; color: var(--brand); display: grid; place-items: center; box-shadow: var(--shadow); transform: translateY(-50%); transition: background .3s, color .3s; }
+  a.tcard:hover .tcard__icon { background: var(--brand); color: #fff; }
+  .tcard__num { position: absolute; right: 24px; top: 18px; font-family: var(--font-display); font-size: .9rem; color: var(--muted); }
+</style>

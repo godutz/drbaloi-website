@@ -1,0 +1,104 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import settings from '../../data/settings.json';
+import tarife from '../../data/tarife.json';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('tratamente')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const others = all.filter((t) => t.id !== entry.id);
+const cases = (await getCollection('cazuri')).filter((c) => c.data.treatment === entry.id).slice(0, 2);
+const priceMap: Record<string, string[]> = {
+  implantologie: ['Chirurgie'], 'estetica-dentara': ['Protetică'], profilaxie: ['Profilaxie'], 'chirurgie-dentara': ['Chirurgie'],
+  endodontie: ['Odontologie și Endodonție'], pedodontie: ['Pedodonție'], parodontologie: ['Parodontologie'], 'protetica-dentara': ['Protetică'],
+};
+const prices = tarife.categories.filter((c) => (priceMap[entry.id] || []).includes(c.name)).flatMap((c) => c.items).slice(0, 6);
+const schema = { '@context': 'https://schema.org', '@type': 'MedicalProcedure', name: entry.data.title, description: entry.data.intro, procedureType: 'https://schema.org/TherapeuticProcedure' };
+---
+<Base title={entry.data.seo?.title || entry.data.title} description={entry.data.seo?.description || entry.data.intro} image={entry.data.cover} schema={schema}>
+  <PageHero eyebrow={entry.data.tagline} title={entry.data.title} lead={entry.data.intro} image={entry.data.cover} crumbs={[{ href: '/tratamente', label: 'Tratamente' }, { label: entry.data.title }]}>
+    <ul class="checklist hl">{entry.data.highlights.map((h) => <li>{h}</li>)}</ul>
+    <a class="btn" href="/contact#programare"><Icon name="calendar" size={18} /> Programează o consultație</a>
+  </PageHero>
+
+  <section class="section" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="container article">
+      <div class="prose"><Content /></div>
+      <aside class="aside">
+        <div class="aside__sticky">
+          {toc.length > 1 && (
+            <nav class="aside__box" aria-label="Cuprins">
+              <h4>Pe această pagină</h4>
+              <ul class="toc">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+            </nav>
+          )}
+          {prices.length > 0 && (
+            <div class="aside__box">
+              <h4>Tarife orientative</h4>
+              <ul class="mini-prices">{prices.map((p) => <li><span>{p.service}</span><b>{p.price}</b></li>)}</ul>
+              <a class="link-arrow" href="/tarife">Toate tarifele <Icon name="arrow" /></a>
+            </div>
+          )}
+          <div class="aside__box aside__box--brand">
+            <h4>Ai întrebări?</h4>
+            <p>Sună-ne și îți răspundem sau stabilim împreună o programare.</p>
+            <a class="btn btn--light btn--sm" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={16} /> {settings.phone}</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Rezultate</span><h2>Cazuri de {entry.data.title.toLowerCase()}</h2></div>
+        <div class="grid grid-3">{cases.map((c) => <CaseCard href={`/cazuri/${c.id}`} title={c.data.title} before={c.data.before[0]} after={c.data.after[0]} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Alte tratamente</span><h2>Descoperă și alte servicii</h2></div>
+      <ul class="others">
+        {others.map((t) => <li><a href={`/tratamente/${t.id}`}><span class="others__icon"><Icon name={t.data.icon} size={22} /></span><span><b>{t.data.title}</b><small>{t.data.tagline}</small></span><Icon name="arrow" size={18} class="others__arrow" /></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hl { margin: 24px 0 30px; }
+  .article { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(40px, 6vw, 88px); }
+  @media (max-width: 1000px) { .article { grid-template-columns: 1fr; } .aside { order: -1; } .aside__sticky { position: static !important; } .toc-box { display: none; } }
+  .prose { max-width: 760px; }
+  .aside__sticky { position: sticky; top: 110px; display: grid; gap: 18px; }
+  .aside__box { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .aside__box h4 { font-family: var(--font-body); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--muted); margin-bottom: 1em; }
+  .aside__box--brand { background: var(--brand); border-color: var(--brand); color: #dfe6fa; }
+  .aside__box--brand h4 { color: #c4d2fb; } .aside__box--brand p { font-size: .94rem; }
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .toc a { display: block; padding: 7px 0 7px 14px; border-left: 2px solid var(--line); color: var(--ink-soft); text-decoration: none; font-size: .92rem; font-weight: 600; }
+  .toc a:hover { color: var(--brand); border-color: var(--brand); }
+  .mini-prices { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; font-size: .88rem; }
+  .mini-prices li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+  .mini-prices b { color: var(--ink); white-space: nowrap; }
+  .others { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+  .others a { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: box-shadow .3s, transform .3s var(--ease); }
+  .others a:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .others b { display: block; } .others small { color: var(--muted); font-size: .84rem; line-height: 1.4; display: block; }
+  .others__icon { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; }
+  .others :global(.others__arrow) { margin-left: auto; flex: none; color: var(--brand); }
+</style>

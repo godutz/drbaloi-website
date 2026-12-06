@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TeamCard from '../components/TeamCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import home from '../data/home.json';
+const echipa = (await getCollection('echipa')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Echipa medicală" description="Medicii Clinicii Dr. Băloi din Timișoara: Dr. Andra Băloi, Dr. Andrei Băloi și Dr. Amelia Ichim.">
+  <PageHero eyebrow="Echipa noastră" title="Echipă medicală tânără, devotată scopului de a crea zâmbete perfecte" lead={home.team.text} crumbs={[{ label: 'Echipa' }]} />
+  <section class="section" style="padding-top:24px">
+    <div class="container grid grid-3">
+      {echipa.map((m) => <TeamCard name={m.data.name} role={m.data.role} photo={m.data.photo} specialties={m.data.specialties} />)}
+    </div>
+  </section>
+  <CtaBand title="Suntem pregătiți să conturăm împreună povestea zâmbetului perfect!" />
+</Base>

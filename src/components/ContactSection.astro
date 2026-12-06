@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import BookingForm from './BookingForm.astro';
+import ConsentEmbed from './ConsentEmbed.astro';
+import home from '../data/home.json';
+import settings from '../data/settings.json';
+interface Props { title?: string; text?: string }
+const { title = home.contact.title, text = home.contact.text } = Astro.props;
+---
+  <section class="section section--tint" id="programare">
+    <div class="container contact-grid">
+      <div class="contact-card reveal">
+        <span class="eyebrow">{home.contact.eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <BookingForm />
+      </div>
+      <div class="contact-side reveal">
+        <ul class="info">
+          <li><span class="info__icon"><Icon name="phone" /></span><div><small>Telefon</small><a href={`tel:${settings.phoneHref}`}>{settings.phone}</a></div></li>
+          <li><span class="info__icon"><Icon name="mail" /></span><div><small>E-mail</small><a href={`mailto:${settings.email}`}>{settings.email}</a></div></li>
+          <li><span class="info__icon"><Icon name="pin" /></span><div><small>Adresă</small><a href={settings.mapsUrl} target="_blank" rel="noopener">{settings.address}, {settings.addressCity}</a></div></li>
+          <li><span class="info__icon"><Icon name="clock" /></span><div><small>Program</small>{settings.hours.map((h) => <span class="info__hours">{h.days}: {h.time}</span>)}</div></li>
+        </ul>
+        <ConsentEmbed kind="map" src={settings.mapEmbed} title="Harta Clinicii Dr. Băloi" />
+      </div>
+    </div>
+  </section>
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-card { background: #fff; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .contact-side { display: grid; gap: 20px; }
+  .info { list-style: none; margin: 0; padding: 28px; display: grid; gap: 22px; background: #fff; border-radius: var(--radius-lg); }
+  .info li { display: flex; gap: 16px; align-items: flex-start; }
+  .info__icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; }
+  .info small { display: block; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .info a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .info__hours { display: block; color: var(--ink); font-size: .93rem; }
+</style>

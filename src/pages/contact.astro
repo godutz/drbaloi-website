@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactSection from '../components/ContactSection.astro';
+import settings from '../data/settings.json';
+---
+<Base title="Contact și programări" description={`Programează-te la Clinica Dr. Băloi, ${settings.address}, Timișoara. Telefon ${settings.phone}. Program L–V 08:00–20:00, sâmbătă 11:00–16:00.`}>
+  <PageHero eyebrow="Contact" title="Contactează-ne!" lead="Suntem aici pentru tine. Sună-ne, scrie-ne sau lasă-ne datele tale și te contactăm noi pentru programare." crumbs={[{ label: 'Contact' }]} />
+  <div id="programare"><ContactSection title="Solicită o programare" /></div>
+</Base>

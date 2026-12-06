@@ -1,0 +1,259 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import TeamCard from '../components/TeamCard.astro';
+import CaseCard from '../components/CaseCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Faq from '../components/Faq.astro';
+import ContactSection from '../components/ContactSection.astro';
+import home from '../data/home.json';
+import settings from '../data/settings.json';
+import { accent } from '../lib/utils';
+
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+const tratamente = (await getCollection('tratamente')).sort(byOrder);
+const featured = tratamente.filter((t) => t.data.featured).slice(0, 2);
+const echipa = (await getCollection('echipa')).sort(byOrder);
+const cazuri = (await getCollection('cazuri')).sort(byOrder).slice(0, 3);
+const articole = (await getCollection('articole', (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const articleHref = (id: string) => `/articole/${id}`;
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">{home.hero.eyebrow}</span>
+        <h1 set:html={accent(home.hero.title)} />
+        <p class="lead">{home.hero.text}</p>
+        <div class="hero__actions">
+          <a class="btn" href="/contact#programare"><Icon name="calendar" size={18} /> {home.hero.primaryCta}</a>
+          <a class="btn btn--ghost" href="/tratamente">{home.hero.secondaryCta}</a>
+        </div>
+        <ul class="hero__trust">
+          <li><Icon name="phone" size={18} /><a href={`tel:${settings.phoneHref}`}>{settings.phone}</a></li>
+          <li><Icon name="clock" size={18} />L–V {settings.hours[0].time}</li>
+        </ul>
+      </div>
+      <div class="hero__media">
+        <div class="hero__img"><img src={home.hero.image} alt="Echipa Clinicii Dr. Băloi" fetchpriority="high" /></div>
+        <div class="hero__badge hero__badge--a"><span class="hero__badge-icon"><Icon name="microscope" size={22} /></span><span><b>Endodonție</b>la microscop Leica</span></div>
+        <div class="hero__badge hero__badge--b"><b>{settings.since}</b><span>creăm zâmbete<br />în Timișoara</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container stats__grid">
+      {home.stats.map((s) => (<div class="stats__item reveal"><strong>{s.value}</strong><span>{s.label}</span></div>))}
+    </div>
+  </section>
+
+  <!-- TREATMENTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">{home.treatments.eyebrow}</span>
+          <h2>{home.treatments.title}</h2>
+          <p class="lead">{home.treatments.text}</p>
+        </div>
+        <a class="btn btn--ghost" href="/tarife">Vezi tarifele</a>
+      </div>
+      <div class="grid grid-4">
+        {tratamente.map((t, i) => <TreatmentCard href={`/tratamente/${t.id}`} title={t.data.title} tagline={t.data.tagline} icon={t.data.icon} cover={t.data.cover} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section--cream">
+    <div class="container split">
+      <div class="about__media reveal">
+        <div class="frame ratio-4x5"><img src={home.about.image} alt="Clinica Dr. Băloi" loading="lazy" /></div>
+        <div class="about__since"><b>din {settings.since}</b><span>Devotament și pasiune pentru zâmbete perfecte</span></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">{home.about.eyebrow}</span>
+        <h2>{home.about.title}</h2>
+        <p class="lead">{home.about.text}</p>
+        <h3 class="about__list-title">{home.about.listTitle}</h3>
+        <ul class="checklist">{home.about.list.map((l) => <li>{l}</li>)}</ul>
+        <a class="link-arrow" href="/despre-noi">Descoperă clinica <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED TREATMENTS -->
+  <section class="section">
+    <div class="container feature-stack">
+      {featured.map((t, i) => (
+        <article class:list={['split', { 'split--rev': i % 2 === 1 }]}>
+          <div class="frame ratio-4x3 reveal"><img src={t.data.cover} alt={t.data.title} loading="lazy" /></div>
+          <div class="reveal">
+            <span class="eyebrow">{t.data.title}</span>
+            <h2>{t.data.tagline}</h2>
+            <p class="lead">{t.data.intro}</p>
+            <ul class="checklist">{t.data.highlights.map((h) => <li>{h}</li>)}</ul>
+            <a class="btn" href={`/tratamente/${t.id}`}>Află mai multe <Icon name="arrow" size={18} /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- STUDIO FOTO -->
+  <section class="section section--ink studio">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">{home.studio.eyebrow}</span>
+        <h2>{home.studio.title}</h2>
+        <p class="lead" style="color:#c9d0e0">{home.studio.text}</p>
+        <ol class="studio__steps">{home.studio.list.map((l, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{l}</li>)}</ol>
+        <a class="btn btn--light" href="/contact#programare">Programează o ședință foto</a>
+      </div>
+      <div class="frame ratio-4x5 reveal"><img src={home.studio.image} alt="Studio foto Dr. Băloi" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{home.team.eyebrow}</span>
+        <h2>{home.team.title}</h2>
+        <p class="lead" style="margin-inline:auto">{home.team.text}</p>
+      </div>
+      <div class="grid grid-3">
+        {echipa.map((m) => <TeamCard name={m.data.name} role={m.data.role} photo={m.data.photo} specialties={m.data.specialties} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">{home.cases.eyebrow}</span>
+          <h2 set:html={accent(home.cases.title)} />
+          <p class="lead">{home.cases.text}</p>
+        </div>
+        <a class="btn btn--ghost" href="/cazuri">Toate cazurile</a>
+      </div>
+      <div class="grid grid-3">
+        {cazuri.map((c) => <CaseCard href={`/cazuri/${c.id}`} title={c.data.title} before={c.data.before[0]} after={c.data.after[0]} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- KIDS -->
+  <section class="section kids">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">{home.kids.eyebrow}</span>
+        <h2 set:html={accent(home.kids.title)} />
+        <ul class="kids__list">{home.kids.list.map((l) => <li>{l}</li>)}</ul>
+        <a class="btn" href="/tratamente/pedodontie">Pedodonție <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="kids__gallery reveal">
+        {home.kids.gallery.slice(0, 6).map((src) => <div class="kids__img"><img src={src} alt="Copii la Clinica Dr. Băloi" loading="lazy" /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--cream">
+    <div class="container split faq-split">
+      <div class="reveal">
+        <span class="eyebrow">{home.faq.eyebrow}</span>
+        <h2>{home.faq.title}</h2>
+        <p class="lead">Nu găsiți răspunsul căutat? Sunați-ne și vă lămurim orice nelămurire.</p>
+        <a class="btn btn--ghost" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={18} /> {settings.phone}</a>
+      </div>
+      <div class="reveal"><Faq items={home.faq.items} /></div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  {articole.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow">{home.articles.eyebrow}</span>
+            <h2>{home.articles.title}</h2>
+          </div>
+          <a class="btn btn--ghost" href="/articole">Toate articolele</a>
+        </div>
+        <div class="grid grid-3">
+          {articole.map((a) => <ArticleCard href={articleHref(a.id)} title={a.data.title} excerpt={a.data.excerpt} cover={a.data.cover} category={a.data.category} date={a.data.date} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CONTACT -->
+  <ContactSection />
+</Base>
+
+<style>
+  .hero { position: relative; padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--cream) 0%, #fff 100%); overflow: hidden; }
+  .hero::before { content: ''; position: absolute; width: 720px; height: 720px; right: -240px; top: -260px; border-radius: 50%; background: radial-gradient(closest-side, #dfe7fb, transparent); }
+  .hero__grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+  @media (max-width: 960px) { .hero__grid { grid-template-columns: 1fr; } }
+  .hero h1 { margin-bottom: .35em; }
+  .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 32px 0 36px; }
+  .hero__trust { list-style: none; padding: 26px 0 0; margin: 0; display: flex; gap: 28px; flex-wrap: wrap; border-top: 1px solid var(--line); font-weight: 600; color: var(--ink); font-size: .95rem; }
+  .hero__trust li { display: inline-flex; align-items: center; gap: 10px; }
+  .hero__trust :global(svg) { color: var(--brand); }
+  .hero__trust a { color: inherit; text-decoration: none; }
+  .hero__media { position: relative; }
+  .hero__img { aspect-ratio: 4/4.4; border-radius: 220px 220px var(--radius-lg) var(--radius-lg); overflow: hidden; background: linear-gradient(160deg, var(--brand-tint), var(--sand)); box-shadow: var(--shadow-lg); }
+  .hero__img img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__badge { position: absolute; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #fff; border-radius: 18px; box-shadow: var(--shadow-lg); font-size: .86rem; line-height: 1.3; color: var(--ink-soft); animation: float 6s ease-in-out infinite; }
+  .hero__badge b { display: block; color: var(--ink); font-size: .98rem; }
+  .hero__badge--a { left: -28px; bottom: 18%; }
+  .hero__badge--b { right: -16px; top: 12%; flex-direction: column; align-items: flex-start; gap: 2px; animation-delay: -3s; }
+  .hero__badge--b b { font-family: var(--font-display); font-size: 2rem; color: var(--brand); font-weight: 500; line-height: 1; }
+  .hero__badge-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; }
+  @media (max-width: 600px) { .hero__badge--a { left: 8px; bottom: 12px; } .hero__badge--b { right: 8px; top: 12px; } }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+
+  .stats { border-block: 1px solid var(--line); }
+  .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stats__item { padding: 32px 24px; text-align: center; display: grid; gap: 4px; }
+  .stats__item + .stats__item { border-left: 1px solid var(--line); }
+  .stats__item strong { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.2rem); color: var(--ink); line-height: 1.1; }
+  .stats__item span { font-size: .85rem; color: var(--muted); }
+  @media (max-width: 760px) { .stats__grid { grid-template-columns: 1fr 1fr; } .stats__item:nth-child(3) { border-left: 0; } .stats__item:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+  .about__media { position: relative; }
+  .about__since { position: absolute; right: -20px; bottom: 32px; max-width: 220px; padding: 20px 22px; background: var(--brand); color: #dfe6fa; border-radius: var(--radius); box-shadow: var(--shadow-lg); font-size: .88rem; line-height: 1.4; }
+  .about__since b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.9rem; color: #fff; margin-bottom: 4px; }
+  @media (max-width: 600px) { .about__since { right: 12px; bottom: 12px; } }
+  .about__list-title { font-family: var(--font-body); font-size: 1rem; font-weight: 800; margin-top: 1.6em; }
+
+  .feature-stack { display: grid; gap: clamp(72px, 10vw, 128px); }
+
+  .studio { position: relative; overflow: hidden; }
+  .studio__steps { list-style: none; padding: 0; margin: 28px 0 36px; display: grid; gap: 18px; }
+  .studio__steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid rgb(255 255 255 / 10%); }
+  .studio__steps span { font-family: var(--font-display); color: #9fb5ef; font-size: 1.2rem; }
+
+  .kids { background: linear-gradient(180deg, #fff, #fdf3f0); }
+  .kids .eyebrow { color: var(--rose-deep); }
+  .kids :global(.accent) { color: var(--rose-deep); }
+  .kids__list { list-style: none; padding: 0; margin: 24px 0 32px; display: grid; gap: 14px; }
+  .kids__list li { padding: 16px 20px; background: #fff; border-radius: var(--radius); border: 1px solid #f2e1dc; }
+  .kids__gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kids__img { aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: var(--rose); }
+  .kids__img:nth-child(2), .kids__img:nth-child(5) { transform: translateY(24px); }
+  .kids__img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .faq-split { align-items: start; }
+
+</style>

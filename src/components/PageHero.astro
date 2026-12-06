@@ -1,0 +1,36 @@
+---
+interface Props { title: string; eyebrow?: string; lead?: string; crumbs?: { href?: string; label: string }[]; image?: string }
+const { title, eyebrow, lead, crumbs = [], image } = Astro.props;
+const schema = crumbs.length ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ href: '/', label: 'Acasă' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? new URL(c.href, Astro.site).href : undefined })),
+} : null;
+---
+<section class:list={['phero', { 'phero--img': image }]}>
+  <div class="container phero__inner">
+    <div class="phero__copy">
+      {crumbs.length > 0 && (
+        <ol class="crumbs">
+          <li><a href="/">Acasă</a></li>
+          {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+        </ol>
+      )}
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {image && <div class="phero__media frame ratio-4x3"><img src={image} alt="" fetchpriority="high" /></div>}
+  </div>
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</section>
+<style>
+  .phero { position: relative; padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 6vw, 80px); background: linear-gradient(180deg, var(--cream), #fff); overflow: hidden; }
+  .phero::before { content: ''; position: absolute; top: -220px; right: -160px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(closest-side, var(--brand-tint), transparent); pointer-events: none; }
+  .phero__inner { position: relative; display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .phero--img .phero__inner { grid-template-columns: 1.1fr 1fr; }
+  @media (max-width: 900px) { .phero--img .phero__inner { grid-template-columns: 1fr; } }
+  .phero__copy { max-width: 760px; }
+  .phero h1 { margin-bottom: .35em; }
+  .phero .lead { margin-bottom: 0; }
+</style>

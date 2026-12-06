@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { fmtDate, slugify } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('articole', (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const posts = all.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'post' as const, entry, all } }));
+  const cats = [...new Set(all.map((a) => a.data.category))].map((cat) => ({
+    params: { slug: slugify(cat) }, props: { kind: 'cat' as const, cat, all },
+  }));
+  return [...posts, ...cats];
+}
+const props = Astro.props as any;
+let Content: any = null, entry: any = null;
+if (props.kind === 'post') { entry = props.entry; ({ Content } = await render(entry)); }
+const list = props.kind === 'cat' ? props.all.filter((a: any) => a.data.category === props.cat) : props.all.filter((a: any) => a.id !== entry.id).slice(0, 3);
+const schema = entry ? { '@context': 'https://schema.org', '@type': 'Article', headline: entry.data.title, datePublished: entry.data.date.toISOString(), image: entry.data.cover ? new URL(entry.data.cover, Astro.site).href : undefined, author: { '@type': 'Organization', name: 'Clinica Dr. Băloi' } } : undefined;
+---
+{props.kind === 'post' ? (
+  <Base title={entry.data.seo?.title || entry.data.title} description={entry.data.seo?.description || entry.data.excerpt} image={entry.data.cover} schema={schema}>
+    <PageHero eyebrow={entry.data.category} title={entry.data.title} lead={entry.data.excerpt} crumbs={[{ href: '/articole', label: 'Articole' }, { href: `/articole/${slugify(entry.data.category)}`, label: entry.data.category }, { label: entry.data.title }]}>
+      <p class="date">Publicat pe <time datetime={entry.data.date.toISOString()}>{fmtDate(entry.data.date)}</time></p>
+    </PageHero>
+    {entry.data.cover && <div class="container--narrow cover"><img src={entry.data.cover} alt={entry.data.title} /></div>}
+    <section class="section" style="padding-top:48px"><div class="container--narrow prose"><Content /></div></section>
+    <CtaBand />
+    {list.length > 0 && (
+      <section class="section section--cream"><div class="container">
+        <div class="section-head"><span class="eyebrow">Mai multe articole</span><h2>Continuă lectura</h2></div>
+        <div class="grid grid-3">{list.map((a: any) => <ArticleCard href={`/articole/${a.id}`} title={a.data.title} excerpt={a.data.excerpt} cover={a.data.cover} category={a.data.category} date={a.data.date} />)}</div>
+      </div></section>
+    )}
+  </Base>
+) : (
+  <Base title={`Articole: ${props.cat}`} description={`Articole despre ${props.cat.toLowerCase()} de la medicii Clinicii Dr. Băloi.`}>
+    <PageHero eyebrow="Articole" title={props.cat} crumbs={[{ href: '/articole', label: 'Articole' }, { label: props.cat }]} />
+    <section class="section" style="padding-top:24px"><div class="container grid grid-3">
+      {list.map((a: any) => <ArticleCard href={`/articole/${a.id}`} title={a.data.title} excerpt={a.data.excerpt} cover={a.data.cover} category={a.data.category} date={a.data.date} />)}
+    </div></section>
+  </Base>
+)}
+<style>
+  .date { color: var(--muted); font-size: .9rem; margin-top: 1em; }
+  .cover img { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow); background: var(--sand); aspect-ratio: 16/9; object-fit: cover; }
+</style>

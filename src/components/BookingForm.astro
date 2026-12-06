@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import settings from '../data/settings.json';
+const tratamente = (await getCollection('tratamente')).sort((a, b) => a.data.order - b.data.order);
+---
+<form class="form" data-booking data-endpoint={settings.formEndpoint} data-email={settings.email} data-phone={settings.phone} novalidate>
+  <div class="form__row">
+    <label class="field"><span>Nume și prenume *</span><input name="nume" autocomplete="name" required /></label>
+    <label class="field"><span>Telefon *</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+  </div>
+  <div class="form__row">
+    <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" /></label>
+    <label class="field"><span>Tratament de interes</span>
+      <select name="tratament">
+        <option value="">Consultație / nu știu încă</option>
+        {tratamente.map((t) => <option>{t.data.title}</option>)}
+        <option>Urgență dentară</option>
+      </select>
+    </label>
+  </div>
+  <label class="field"><span>Mesaj</span><textarea name="mesaj" rows="4" placeholder="Spuneți-ne pe scurt cu ce vă putem ajuta și când v-ar conveni programarea."></textarea></label>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
+  <label class="consent">
+    <input type="checkbox" name="acord" required />
+    <span>Sunt de acord cu prelucrarea datelor conform <a href="/politica-de-confidentialitate" target="_blank">politicii de confidențialitate</a>. *</span>
+  </label>
+  <div class="form__actions">
+    <button class="btn" type="submit">Trimite solicitarea <Icon name="arrow" size={18} /></button>
+    {settings.bookingUrl && <a class="link-arrow" href={settings.bookingUrl} target="_blank" rel="noopener">sau programează-te online <Icon name="arrow" /></a>}
+  </div>
+  <p class="form__status" role="status" aria-live="polite" data-status></p>
+</form>
+<style>
+  .form { display: grid; gap: 18px; }
+  .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 640px) { .form__row { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 8px; font-size: .86rem; font-weight: 700; color: var(--ink); }
+  .field input, .field select, .field textarea { width: 100%; font: 500 1rem/1.4 var(--font-body); color: var(--ink); padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-tint); }
+  .field [aria-invalid='true'] { border-color: #c64b4b; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; color: var(--ink-soft); }
+  .consent input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--brand); flex: none; }
+  .form__actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .form__status { margin: 0; font-weight: 600; min-height: 1.4em; }
+  .form__status.is-ok { color: var(--success); } .form__status.is-err { color: #c64b4b; }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-booking]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const say = (msg: string, ok: boolean) => { status.textContent = msg; status.className = 'form__status ' + (ok ? 'is-ok' : 'is-err'); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let valid = true;
+      form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
+        const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim();
+        el.setAttribute('aria-invalid', String(bad));
+        if (bad) valid = false;
+      });
+      if (!valid) return say('Vă rugăm completați câmpurile obligatorii și bifați acordul.', false);
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      if (data._gotcha) return;
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        const body = `Nume: ${data.nume}\nTelefon: ${data.telefon}\nE-mail: ${data.email}\nTratament: ${data.tratament || 'Consultație'}\n\n${data.mesaj}`;
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Programare de pe site – ' + data.nume)}&body=${encodeURIComponent(body)}`;
+        return say('Se deschide aplicația de e-mail pentru a trimite solicitarea.', true);
+      }
+      const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+      btn.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, subject: 'Programare de pe site – ' + data.nume }) });
+        if (!res.ok) throw new Error();
+        form.reset();
+        say('Mulțumim! Am primit solicitarea și vă contactăm în cel mai scurt timp.', true);
+      } catch {
+        say('Mesajul nu a putut fi trimis. Vă rugăm sunați-ne la ' + form.dataset.phone + '.', false);
+      } finally { btn.disabled = false; }
+    });
+  });
+</script>

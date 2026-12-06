@@ -1,0 +1,49 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+export async function getStaticPaths() {
+  const all = (await getCollection('cazuri')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const treatment = entry.data.treatment ? await getEntry('tratamente', entry.data.treatment) : undefined;
+const others = all.filter((c) => c.id !== entry.id).slice(0, 3);
+---
+<Base title={entry.data.seo?.title || entry.data.title} description={entry.data.seo?.description || `${entry.data.title} – caz realizat la Clinica Dr. Băloi, Timișoara. Fotografii înainte și după tratament.`} image={entry.data.after[0]}>
+  <PageHero eyebrow="Caz clinic" title={entry.data.title} crumbs={[{ href: '/cazuri', label: 'Cazuri' }, { label: entry.data.title }]}>
+    {treatment && <p class="lead">Tratament: <a href={`/tratamente/${treatment.id}`}>{treatment.data.title}</a></p>}
+  </PageHero>
+  <section class="section" style="padding-top:24px">
+    <div class="container ba">
+      <div>
+        <h2 class="ba__label"><span>Înainte</span> de tratament</h2>
+        <div class="ba__imgs">{entry.data.before.map((src) => <img src={src} alt={`${entry.data.title} – înainte`} loading="lazy" />)}</div>
+      </div>
+      <div>
+        <h2 class="ba__label ba__label--after"><span>Rezultat</span> în urma tratamentului</h2>
+        <div class="ba__imgs">{entry.data.after.map((src) => <img src={src} alt={`${entry.data.title} – după`} loading="lazy" />)}</div>
+      </div>
+    </div>
+    <div class="container--narrow prose" style="margin-top:40px"><Content /></div>
+  </section>
+  <CtaBand />
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Alte cazuri</span><h2>Mai multe rezultate</h2></div>
+      <div class="grid grid-3">{others.map((c) => <CaseCard href={`/cazuri/${c.id}`} title={c.data.title} before={c.data.before[0]} after={c.data.after[0]} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 800px) { .ba { grid-template-columns: 1fr; } }
+  .ba__label { font-size: 1.3rem; display: flex; align-items: center; gap: 12px; }
+  .ba__label span { padding: 6px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-family: var(--font-body); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
+  .ba__label--after span { background: var(--brand); }
+  .ba__imgs { display: grid; gap: 14px; }
+  .ba__imgs img { width: 100%; border-radius: var(--radius); background: var(--sand); box-shadow: var(--shadow-sm); }
+</style>

@@ -1,0 +1,35 @@
+---
+interface Props { src: string; title: string; kind: 'map' | 'video'; poster?: string; ratio?: string }
+const { src, title, kind, poster, ratio = kind === 'video' ? '9/16' : '4/3' } = Astro.props;
+---
+<div class="embed" data-embed data-src={src} data-title={title} style={`aspect-ratio:${ratio}`}>
+  {poster && <img src={poster} alt="" loading="lazy" class="embed__poster" />}
+  <div class="embed__gate">
+    <p>{kind === 'map' ? 'Harta este furnizată de Google Maps.' : 'Videoclipul este găzduit pe YouTube.'} Se încarcă doar cu acordul dumneavoastră.</p>
+    <button type="button" class="btn btn--sm" data-embed-load>{kind === 'map' ? 'Afișează harta' : 'Redă videoclipul'}</button>
+  </div>
+</div>
+<style>
+  .embed { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(135deg, var(--brand-tint), var(--sand)); width: 100%; }
+  .embed__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); }
+  .embed__gate { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; font-size: .9rem; color: var(--ink); background: rgb(255 255 255 / 70%); backdrop-filter: blur(2px); }
+  .embed__gate p { margin: 0; max-width: 32ch; }
+  .embed :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+<script>
+  const load = (el: HTMLElement) => {
+    if (el.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = el.dataset.src!; f.title = el.dataset.title!; f.loading = 'lazy';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    el.querySelector('.embed__gate')?.remove(); el.appendChild(f);
+  };
+  const all = () => document.querySelectorAll<HTMLElement>('[data-embed]');
+  if (localStorage.getItem('cookie-consent') === 'all') all().forEach(load);
+  document.addEventListener('consent:all', () => all().forEach(load));
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-embed-load]');
+    if (btn) load(btn.closest('[data-embed]') as HTMLElement);
+  });
+</script>

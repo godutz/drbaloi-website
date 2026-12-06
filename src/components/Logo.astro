@@ -1,0 +1,26 @@
+---
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<a href="/" class:list={['logo', { 'logo--light': light }]} aria-label="Clinica Dr. Băloi – pagina principală">
+  <span class="logo__mark" aria-hidden="true">
+    <svg viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 6c-5 0-8 4-8 9 0 6 3 9 4 14s2 13 5.5 13S17 36 18 32.5c.6-2.3 1.2-3.5 2-3.5s1.4 1.2 2 3.5C23 36 23 42 26.5 42S31 34 32 29s4-8 4-14c0-5-3-9-8-9-3.6 0-5.4 2-8 2s-4.4-2-8-2z"/>
+      <path d="M26 2 14 22" stroke-width="2.6"/>
+    </svg>
+  </span>
+  <span class="logo__text">
+    <span class="logo__name">Dr. Băloi</span>
+    <span class="logo__sub">Clinică stomatologică</span>
+  </span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .logo__mark { width: 34px; height: 40px; color: var(--brand); display: grid; place-items: center; }
+  .logo__mark svg { width: 100%; height: 100%; }
+  .logo__text { display: flex; flex-direction: column; line-height: 1; }
+  .logo__name { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; letter-spacing: -.01em; }
+  .logo__sub { font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-top: 5px; }
+  .logo--light { color: #fff; } .logo--light .logo__mark { color: #9fb5ef; } .logo--light .logo__sub { color: #9aa5bf; }
+  .logo:hover { color: inherit; }
+</style>

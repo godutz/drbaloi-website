@@ -1,0 +1,306 @@
+{
+  "title": "Tarife",
+  "intro": "Prețurile sunt orientative. Planul de tratament final și costul exact se stabilesc în cadrul consultației, în funcție de fiecare caz în parte.",
+  "note": "",
+  "categories": [
+    {
+      "name": "General",
+      "items": [
+        {
+          "service": "Consultație",
+          "price": "150 RON"
+        },
+        {
+          "service": "Consult și plan de tratament elaborat",
+          "price": "250 RON"
+        },
+        {
+          "service": "Radiografie retroalveolară / bitewing",
+          "price": "50 RON"
+        },
+        {
+          "service": "Terapie laser",
+          "price": "100 RON / ședință"
+        },
+        {
+          "service": "Tratament dentar de urgență (drenaj endodontic, pansament calmant, obturație provizorie)",
+          "price": "250 RON"
+        }
+      ]
+    },
+    {
+      "name": "Profilaxie",
+      "items": [
+        {
+          "service": "Detartraj ultrasunete + Air-flow + periaj profesional",
+          "price": "350 RON"
+        },
+        {
+          "service": "Sigilare dinte permanent",
+          "price": "200 RON"
+        },
+        {
+          "service": "Gutieră bruxism",
+          "price": "300 RON"
+        },
+        {
+          "service": "Albire dentară",
+          "price": "200 EUR"
+        },
+        {
+          "service": "Infiltrație cu rășină – tehnica ICON",
+          "price": "450 RON / dinte"
+        }
+      ]
+    },
+    {
+      "name": "Odontologie și Endodonție",
+      "items": [
+        {
+          "service": "Obturație compozit fotopolimerizabil",
+          "price": "350–450 RON"
+        },
+        {
+          "service": "Tratament de canal monoradicular (1 sau 2 canale) sub control microscopic",
+          "price": "700 RON"
+        },
+        {
+          "service": "Tratament de canal premolar (1, 2, 3 canale) sub control microscopic",
+          "price": "800 RON"
+        },
+        {
+          "service": "Tratament de canal molar (1, 2, 3, 4 sau 5 canale) sub control microscopic",
+          "price": "950 RON"
+        },
+        {
+          "service": "Îndepărtare instrument fracturat din canal (ac rupt)",
+          "price": "200–400 RON"
+        },
+        {
+          "service": "Îndepărtare pivot (DCR, fibră de sticlă, metalic prefabricat)",
+          "price": "200–400 RON"
+        },
+        {
+          "service": "Tratament cu MTA (perforație sau apexificare)",
+          "price": "100–250 RON"
+        },
+        {
+          "service": "Dezobturarea canalelor radiculare (1, 2 sau 3)",
+          "price": "200 RON"
+        },
+        {
+          "service": "Tratament endodontic dinte temporar",
+          "price": "350 RON"
+        }
+      ]
+    },
+    {
+      "name": "Chirurgie",
+      "items": [
+        {
+          "service": "Implant dentar (S&M) PRAMA / MIS",
+          "price": "600 EUR"
+        },
+        {
+          "service": "Extracție dinte monoradicular",
+          "price": "400 RON"
+        },
+        {
+          "service": "Extracție pluriradicular",
+          "price": "500 RON"
+        },
+        {
+          "service": "Extracție molar de minte",
+          "price": "550 RON"
+        },
+        {
+          "service": "Aplicare colagen",
+          "price": "100 RON"
+        },
+        {
+          "service": "Regularizare de creastă alveolară / arcadă",
+          "price": "500 RON"
+        },
+        {
+          "service": "Rezecție apicală",
+          "price": "1000 RON"
+        },
+        {
+          "service": "Sinus lift / adiție os",
+          "price": "Preț individual"
+        },
+        {
+          "service": "PRF",
+          "price": "500 RON"
+        },
+        {
+          "service": "Reconturare gingivală",
+          "price": "200 EUR"
+        }
+      ]
+    },
+    {
+      "name": "Protetică",
+      "items": [
+        {
+          "service": "Fațetă ceramică presată (Emax)",
+          "price": "400 EUR"
+        },
+        {
+          "service": "Coroană metalo-ceramică",
+          "price": "180 EUR"
+        },
+        {
+          "service": "Coroană zirconiu",
+          "price": "300 EUR"
+        },
+        {
+          "service": "Coroană integral ceramică / zirconiu zona frontală",
+          "price": "400 EUR"
+        },
+        {
+          "service": "Bont protetic pe implant (clasic / hibrid)",
+          "price": "100 / 200 EUR"
+        },
+        {
+          "service": "Mock-up, foto + simulare SmileDesign",
+          "price": "200 EUR"
+        },
+        {
+          "service": "Proteză mobilă",
+          "price": "500 EUR"
+        },
+        {
+          "service": "Proteză scheletată (scheletul metalic + componenta acrilică mobilizabilă)",
+          "price": "800 EUR"
+        },
+        {
+          "service": "Sisteme speciale pentru proteza scheletată",
+          "price": "Preț individual"
+        },
+        {
+          "service": "Inlay / Onlay ceramic",
+          "price": "350 EUR"
+        },
+        {
+          "service": "Căptușire proteză",
+          "price": "500 RON"
+        },
+        {
+          "service": "Pivot fibră de sticlă VOCO",
+          "price": "450 RON"
+        },
+        {
+          "service": "DCR metalic",
+          "price": "450 RON"
+        },
+        {
+          "service": "DCR ceramică presată",
+          "price": "600 RON"
+        },
+        {
+          "service": "Coroană provizorie",
+          "price": "250 RON"
+        },
+        {
+          "service": "Ablație lucrare",
+          "price": "100 RON / dinte"
+        }
+      ]
+    },
+    {
+      "name": "Parodontologie",
+      "items": [
+        {
+          "service": "Evaluare parodontală",
+          "price": "300 RON"
+        },
+        {
+          "service": "Chiuretaj subgingival / dinte",
+          "price": "150 RON"
+        },
+        {
+          "service": "Chiuretaj subgingival în câmp închis / arcadă",
+          "price": "1400 RON"
+        },
+        {
+          "service": "Terapie laser",
+          "price": "100 RON / ședință"
+        },
+        {
+          "service": "Tratamentul abcesului parodontal",
+          "price": "200 RON"
+        }
+      ]
+    },
+    {
+      "name": "Pedodonție",
+      "items": [
+        {
+          "service": "Consultație",
+          "price": "150 RON"
+        },
+        {
+          "service": "Periaj",
+          "price": "180 RON"
+        },
+        {
+          "service": "Igienizare",
+          "price": "220 RON"
+        },
+        {
+          "service": "Ședință de acomodare",
+          "price": "250 RON"
+        },
+        {
+          "service": "Sigilare șanțuri și fosete",
+          "price": "200 RON"
+        },
+        {
+          "service": "Fluorizare",
+          "price": "100 RON"
+        },
+        {
+          "service": "Obturație dinte temporar",
+          "price": "350 RON"
+        },
+        {
+          "service": "Tratament endodontic dinte temporar",
+          "price": "350 RON"
+        },
+        {
+          "service": "Tratament endodontic dinte temporar la microscop",
+          "price": "550 RON"
+        },
+        {
+          "service": "Extracție dinte temporar frontal",
+          "price": "150 RON"
+        },
+        {
+          "service": "Extracție dinte temporar lateral",
+          "price": "250 RON"
+        },
+        {
+          "service": "Aplicare Biodentine / WellRoot",
+          "price": "200 RON"
+        },
+        {
+          "service": "Coroniță dentară",
+          "price": "400 RON"
+        },
+        {
+          "service": "Menținător de spațiu",
+          "price": "450 RON"
+        },
+        {
+          "service": "Frenectomie",
+          "price": "500 RON"
+        },
+        {
+          "service": "SDF",
+          "price": "350 RON"
+        }
+      ]
+    }
+  ]
+}

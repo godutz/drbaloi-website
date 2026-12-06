@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "eyebrow": "Clinică stomatologică în Timișoara",
+    "title": "Zâmbete complete și sănătoase, create *cu pasiune*",
+    "text": "Suntem pregătiți să vă întâmpinăm în lumea stomatologică a Clinicii Dr. Băloi. Pasiunea noastră pentru zâmbete perfecte ne determină să oferim pacienților noștri rezultate de excepție, de care să se bucure pentru timp îndelungat.",
+    "image": "/images/uploads/myxT8BIi_1656590508.jpg",
+    "primaryCta": "Programează o consultație",
+    "secondaryCta": "Vezi tratamentele"
+  },
+  "stats": [
+    { "value": "2009", "label": "creăm zâmbete din" },
+    { "value": "8", "label": "specialități stomatologice" },
+    { "value": "Leica", "label": "endodonție la microscop" },
+    { "value": "MIS · S&M", "label": "implanturi premium" }
+  ],
+  "about": {
+    "eyebrow": "Despre noi",
+    "title": "Să facem cunoștință!",
+    "text": "Suntem pregătiți să vă întâmpinăm în lumea stomatologică a Clinicii Dr. Băloi. Pasiunea noastră pentru zâmbete perfecte ne determină să oferim pacienților noștri rezultate de excepție, de care să se bucure pentru timp îndelungat.",
+    "listTitle": "Ce vă putem pune la dispoziție?",
+    "list": [
+      "Echipă tânără, cu vastă experiență în domeniul stomatologic;",
+      "Gamă largă de servicii pentru întreaga familie;",
+      "Siguranță și confort, pentru a oferi pacienților o experiență pozitivă pe scaunul medicului stomatolog."
+    ],
+    "image": "/images/uploads/6sfIMvgY_1656589989.jpg"
+  },
+  "treatments": {
+    "eyebrow": "Tratamente",
+    "title": "Tot ce are nevoie zâmbetul tău, într-un singur loc",
+    "text": "De la profilaxie și tratamente pentru cei mici, până la reabilitări complexe cu implanturi – un plan de tratament personalizat pentru fiecare pacient."
+  },
+  "studio": {
+    "eyebrow": "Studio foto",
+    "title": "Profesionalism – o valoare de pe urma căreia ne urmăm activitatea",
+    "text": "În cadrul acestui studio foto, se realizează un set de fotografii ale danturii și fizionomiei, cu scopul final de a contura zâmbetul perfect cu ajutorul tehnologiei digitale.",
+    "list": [
+      "Participare activă a pacientului în alegerea finală a aspectului zâmbetului;",
+      "Rezultatul final este realizat în funcție de trăsăturile individuale ale fiecărui pacient;",
+      "Zâmbetul rămâne intact până se ajunge la rezultatul mult dorit de pacient, care poate îndeplini nevoile și dorințele individuale, în conformitate cu trăsăturile faciale."
+    ],
+    "image": "/images/uploads/Xt8YsUgw_1656589991.jpg"
+  },
+  "team": {
+    "eyebrow": "Echipa noastră",
+    "title": "Echipă tânără – combinăm experiența cu pasiunea",
+    "text": "Pentru că ne dorim ca toți pacienții să se bucure de rezultate excepționale, punem la dispoziția lor experiența vastă în domeniu a echipei noastre medicale. Ai încredere în noi! Suntem pregătiți să conturăm împreună povestea zâmbetului perfect!"
+  },
+  "cases": {
+    "eyebrow": "Cazuistică",
+    "title": "Iată zâmbetele pe care le-am *dăruit* pacienților noștri",
+    "text": "Tehnologii avansate, tehnici de operare moderne, echipă cu experiență vastă în domeniul stomatologiei și, nu în ultimul rând, pasiune – tot ce este nevoie pentru rezultate de succes! Dovada muncii noastre continue stă în zâmbetele celor care au avut încredere în noi."
+  },
+  "kids": {
+    "eyebrow": "Pentru cei mici",
+    "title": "Vino cu cel mic în Clinica Dr. Băloi și împreună vom descoperi *comorile ascunse!*",
+    "list": [
+      "Echipa Dr. Băloi acordă o deosebită importanță educării copiilor în ceea ce privește o îngrijire orală corectă. Având grijă de sănătatea dentară încă de la o vârstă fragedă, putem evita viitoare afecțiuni complexe.",
+      "Părinții ignoră adesea adevărata importanță a dințișorilor de lapte, considerând că problemele dentare vor dispărea odată ce aceștia vor pica, fiind înlocuiți de cei permanenți.",
+      "Echipa noastră este aici pentru a explica faptul că această mentalitate nu este cea potrivită. În definitiv, sănătatea dințișorilor de lapte asigură bunăstarea danturii viitorului adult.",
+      "Vino cu prichindelul în Clinica Dr. Băloi, iar noi îi vom oferi o experiență pozitivă în cabinetul stomatologic. Frica, teama, anxietatea sunt elemente pe care cei mici nu le vor experimenta alături de noi!"
+    ],
+    "gallery": [
+      "/images/uploads/SrbLuA5y_1661419885.jpg",
+      "/images/uploads/BzYDErHo_1661419707.jpg",
+      "/images/uploads/zM50KNWv_1661419716.jpg",
+      "/images/uploads/3ef478rX_1661419718.jpg",
+      "/images/uploads/YVqW40Gl_1661419740.jpg",
+      "/images/uploads/fAbEGB2S_1661419742.jpg",
+      "/images/uploads/pPF3jgRf_1661419820.jpg",
+      "/images/uploads/xEwf02QH_1661419890.jpg"
+    ]
+  },
+  "faq": {
+    "eyebrow": "Întrebări frecvente",
+    "title": "Cele mai comune întrebări ale pacienților",
+    "items": [
+      { "q": "Ce este tratamentul prin implant dentar?", "a": "Un implant dentar este un șurub mic de titan care înlocuiește rădăcina dintelui și este biocompatibil. Acesta este plasat în osul maxilarului și se fixează în timp (4–8 luni). Medicul dentist poate atașa o coroană, o punte sau o proteză la implant în urma perioadei de osteointegrare. Implanturile previn, de asemenea, resorbția osoasă, care este frecventă după pierderea dinților." },
+      { "q": "Care este profilul candidatului ideal pentru implant dentar?", "a": "Orice persoană cu vârste cuprinse între 18 și 80 de ani poate beneficia de tratamentul cu implanturi, atâta timp cât nu suferă de boli cardiace, hepatice, boli cronice grave, cancer sau diferite boli psihice. Există, de asemenea, anumite limitări impuse fumătorilor și persoanelor care consumă prea mult alcool. Medicul dumneavoastră vă va putea spune dacă puteți beneficia de această terapie după efectuarea testelor standard." },
+      { "q": "Care sunt contraindicațiile tratamentului cu implant dentar?", "a": "În general, contraindicațiile se datorează unor circumstanțe locale nefavorabile, cum ar fi igiena orală precară, bruxismul (scrâșnirea dinților), bolile inflamatorii cronice, dar pot fi legate și de motive mai largi, cum ar fi bolile cardiace grave, diabetul etc." },
+      { "q": "Smalțul dinților poate fi afectat în urma albirii dentare?", "a": "Albirea dinților este o procedură non-invazivă care poate fi efectuată în cabinetul stomatologic, sub atenta supraveghere a medicului. Albirea nu are niciun efect asupra sănătății dentare, fiind un tratament realizat în termeni de maximă siguranță, totul pentru a asigura confortul pacientului." },
+      { "q": "Cât timp durează efectul albirii dentare profesionale?", "a": "Pentru a vă păstra dinții cât mai albi (maximum trei ani), trebuie să practicați o igienă orală excelentă, să faceți o curățare profesională o dată la șase luni și să evitați alimentele care provoacă colorarea dinților (cafea, cola, vin roșu, gem de mure, afine etc.)." }
+    ]
+  },
+  "articles": {
+    "eyebrow": "Ultimele articole",
+    "title": "Informațiile corecte de care, cu siguranță, vei avea nevoie"
+  },
+  "contact": {
+    "eyebrow": "Programare",
+    "title": "Este atât de ușor să luați legătura cu noi!",
+    "text": "Lăsați-ne un mesaj și vă sunăm noi pentru a stabili ora potrivită, sau sunați direct la clinică."
+  }
+}

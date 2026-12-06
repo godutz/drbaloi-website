@@ -1,0 +1,336 @@
+# Sveltia CMS – administrare conținut doctorbaloi.ro
+# Documentație: https://github.com/sveltia/sveltia-cms
+backend:
+  name: github
+  repo: OWNER/drbaloi-website   # TODO: înlocuiește cu repo-ul real
+  branch: main
+  base_url: https://sveltia-cms-auth.EXAMPLE.workers.dev   # TODO: URL-ul worker-ului de autentificare
+
+locale: ro
+site_url: https://www.doctorbaloi.ro
+display_url: https://www.doctorbaloi.ro
+logo_url: /favicon.svg
+publish_mode: simple
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  # ───────────── Setări generale ─────────────
+  - name: setari
+    label: Setări site
+    icon: settings
+    files:
+      - name: general
+        label: Date clinică și contact
+        file: src/data/settings.json
+        format: json
+        fields:
+          - { name: clinicName, label: Nume clinică, widget: string }
+          - { name: tagline, label: Descriere scurtă, widget: string }
+          - { name: city, label: Oraș, widget: string }
+          - { name: phone, label: Telefon (afișat), widget: string }
+          - { name: phoneHref, label: Telefon (format internațional pentru apel, ex. +40771574378), widget: string }
+          - { name: email, label: E-mail, widget: string }
+          - { name: address, label: Adresă, widget: string }
+          - { name: addressCity, label: Localitate, widget: string }
+          - { name: mapsUrl, label: Link Google Maps, widget: string }
+          - { name: mapEmbed, label: Link hartă încorporată, widget: string }
+          - { name: bookingUrl, label: Link programare online (opțional), widget: string, required: false }
+          - { name: formEndpoint, label: Endpoint formular (Formspree / Web3Forms; gol = trimite prin e-mail), widget: string, required: false }
+          - name: hours
+            label: Program
+            widget: list
+            fields:
+              - { name: days, label: Zile, widget: string }
+              - { name: time, label: Interval, widget: string }
+          - name: social
+            label: Rețele sociale
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+          - { name: since, label: Anul înființării, widget: string }
+          - { name: seoTitle, label: Titlu SEO pagina principală, widget: string }
+          - { name: seoDescription, label: Descriere SEO pagina principală, widget: text }
+
+  # ───────────── Pagina principală ─────────────
+  - name: pagini_fixe
+    label: Pagini
+    icon: description
+    files:
+      - name: home
+        label: Pagina principală
+        file: src/data/home.json
+        format: json
+        fields:
+          - name: hero
+            label: Secțiunea principală (hero)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: "Titlu (textul între *steluțe* apare italic, colorat)", widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: image, label: Imagine, widget: image }
+              - { name: primaryCta, label: Buton principal, widget: string }
+              - { name: secondaryCta, label: Buton secundar, widget: string }
+          - name: stats
+            label: Cifre cheie
+            widget: list
+            fields:
+              - { name: value, label: Valoare, widget: string }
+              - { name: label, label: Etichetă, widget: string }
+          - name: about
+            label: Despre noi
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: listTitle, label: Titlu listă, widget: string }
+              - { name: list, label: Listă, widget: list, field: { name: item, label: Element, widget: string } }
+              - { name: image, label: Imagine, widget: image }
+          - name: treatments
+            label: Tratamente (titlu secțiune)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: studio
+            label: Studio foto
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: list, label: Pași, widget: list, field: { name: item, label: Pas, widget: text } }
+              - { name: image, label: Imagine, widget: image }
+          - name: team
+            label: Echipa (titlu secțiune)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: cases
+            label: Cazuri (titlu secțiune)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: kids
+            label: Secțiunea pentru copii
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: list, label: Paragrafe, widget: list, field: { name: item, label: Paragraf, widget: text } }
+              - { name: gallery, label: Galerie foto, widget: list, field: { name: image, label: Imagine, widget: image } }
+          - name: faq
+            label: Întrebări frecvente
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - name: items
+                label: Întrebări
+                widget: list
+                summary: '{{fields.q}}'
+                fields:
+                  - { name: q, label: Întrebare, widget: string }
+                  - { name: a, label: Răspuns, widget: text }
+          - name: articles
+            label: Articole (titlu secțiune)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+          - name: contact
+            label: Programare (secțiunea de contact)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+
+      - name: despre
+        label: Despre noi
+        file: src/data/despre.json
+        format: json
+        fields:
+          - { name: title, label: Titlu, widget: string }
+          - { name: subtitle, label: Titlu mare, widget: string }
+          - { name: intro, label: Paragrafe introductive, widget: list, field: { name: p, label: Paragraf, widget: text } }
+          - { name: wordsTitle, label: Titlu cuvinte cheie, widget: string }
+          - { name: words, label: Cuvinte cheie, widget: list, field: { name: w, label: Cuvânt, widget: string } }
+          - { name: story, label: Povestea noastră, widget: text }
+          - name: pillars
+            label: Scop, misiune, valori
+            widget: list
+            fields:
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: closing, label: Mesaj final, widget: string }
+          - { name: gallery, label: Galerie clinică, widget: list, field: { name: image, label: Imagine, widget: image } }
+          - { name: videos, label: "Videoclipuri YouTube (doar ID-ul, ex. UzyDeZbb6XI)", widget: list, field: { name: id, label: ID video, widget: string } }
+
+      - name: tarife
+        label: Tarife
+        file: src/data/tarife.json
+        format: json
+        fields:
+          - { name: title, label: Titlu, widget: string }
+          - { name: intro, label: Text introductiv, widget: text }
+          - { name: note, label: Notă (sub tabele), widget: text, required: false }
+          - name: categories
+            label: Categorii
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Nume categorie, widget: string }
+              - name: items
+                label: Servicii
+                widget: list
+                summary: '{{fields.service}} – {{fields.price}}'
+                fields:
+                  - { name: service, label: Serviciu, widget: string }
+                  - { name: price, label: Preț, widget: string }
+
+  # ───────────── Colecții ─────────────
+  - name: tratamente
+    label: Tratamente
+    label_singular: Tratament
+    icon: medical_services
+    folder: src/content/tratamente
+    create: true
+    slug: '{{title}}'
+    sortable_fields: [order, title]
+    summary: '{{order}}. {{title}}'
+    fields:
+      - { name: title, label: Titlu, widget: string }
+      - { name: order, label: Ordine în listă, widget: number, value_type: int, default: 99 }
+      - { name: tagline, label: Subtitlu, widget: string }
+      - { name: intro, label: Introducere, widget: text }
+      - { name: highlights, label: Puncte cheie, widget: list, field: { name: item, label: Punct, widget: string } }
+      - { name: cover, label: Imagine listă / card, widget: image, required: false }
+      - { name: hero, label: Imagine banner, widget: image, required: false }
+      - name: icon
+        label: Pictogramă
+        widget: select
+        default: tooth
+        options: [tooth, implant, sparkle, shield, scalpel, microscope, child, gum, crown, star]
+      - { name: featured, label: Evidențiat pe pagina principală, widget: boolean, default: false }
+      - name: seo
+        label: SEO
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: title, label: Titlu SEO, widget: string, required: false }
+          - { name: description, label: Descriere SEO, widget: text, required: false }
+      - { name: body, label: Conținut, widget: markdown }
+
+  - name: tehnologii
+    label: Tehnologii
+    label_singular: Tehnologie
+    icon: biotech
+    folder: src/content/tehnologii
+    create: true
+    slug: '{{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Titlu, widget: string }
+      - { name: order, label: Ordine, widget: number, value_type: int, default: 99 }
+      - { name: excerpt, label: Descriere scurtă, widget: text }
+      - { name: cover, label: Imagine, widget: image, required: false }
+      - { name: body, label: Conținut, widget: markdown }
+
+  - name: echipa
+    label: Echipa
+    label_singular: Medic
+    icon: groups
+    folder: src/content/echipa
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    sortable_fields: [order, name]
+    fields:
+      - { name: name, label: Nume, widget: string }
+      - { name: role, label: Funcție / specializare, widget: string }
+      - { name: specialties, label: Specialități (etichete), widget: list, field: { name: s, label: Specialitate, widget: string } }
+      - { name: photo, label: Fotografie, widget: image, required: false }
+      - { name: order, label: Ordine, widget: number, value_type: int, default: 99 }
+      - { name: body, label: Descriere (opțional), widget: markdown, required: false }
+
+  - name: cazuri
+    label: Cazuri
+    label_singular: Caz
+    icon: photo_library
+    folder: src/content/cazuri
+    create: true
+    slug: '{{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Titlu, widget: string }
+      - { name: order, label: Ordine, widget: number, value_type: int, default: 99 }
+      - { name: treatment, label: Tratament asociat, widget: relation, collection: tratamente, value_field: '{{slug}}', search_fields: [title], display_fields: [title], required: false }
+      - { name: before, label: Fotografii înainte, widget: list, field: { name: image, label: Imagine, widget: image } }
+      - { name: after, label: Fotografii după, widget: list, field: { name: image, label: Imagine, widget: image } }
+      - { name: body, label: Descriere (opțional), widget: markdown, required: false }
+
+  - name: articole
+    label: Articole
+    label_singular: Articol
+    icon: article
+    folder: src/content/articole
+    path: '{{category}}/{{slug}}'
+    create: true
+    slug: '{{title}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Titlu, widget: string }
+      - { name: date, label: Data publicării, widget: datetime, time_format: false, format: 'YYYY-MM-DD' }
+      - name: category
+        label: Categorie
+        widget: select
+        options: [Pedodonție, Implantologie, Estetică dentară, Profilaxie, Endodonție, Parodontologie, Protetică dentară, Chirurgie dentară, Sfaturi]
+      - { name: excerpt, label: Rezumat, widget: text }
+      - { name: cover, label: Imagine principală, widget: image, required: false }
+      - { name: draft, label: Ciornă (nepublicat), widget: boolean, default: false }
+      - name: seo
+        label: SEO
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: title, label: Titlu SEO, widget: string, required: false }
+          - { name: description, label: Descriere SEO, widget: text, required: false }
+      - { name: body, label: Conținut, widget: markdown }
+
+  - name: pagini
+    label: Pagini legale
+    label_singular: Pagină
+    icon: gavel
+    folder: src/content/pagini
+    create: false
+    fields:
+      - { name: title, label: Titlu, widget: string }
+      - { name: updated, label: Ultima actualizare, widget: string, required: false }
+      - { name: body, label: Conținut, widget: markdown }

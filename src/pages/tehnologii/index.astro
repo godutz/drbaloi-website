@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+const items = (await getCollection('tehnologii')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Tehnologii stomatologice" description="Microscop dentar Leica, lupe Zeiss, piezochirurgie, AquaCare, radiologie digitală, apex locator și Pentamix – tehnologiile Clinicii Dr. Băloi.">
+  <PageHero eyebrow="Tehnologii" title="Tehnologie de ultimă generație, pentru tratamente precise și confortabile" lead="Investim constant în aparatură modernă, pentru că precizia face diferența între un tratament bun și unul excelent." crumbs={[{ label: 'Tehnologii' }]} />
+  <section class="section" style="padding-top:24px">
+    <div class="container tech">
+      {items.map((t, i) => (
+        <a class="tech__item reveal" href={`/tehnologii/${t.id}`}>
+          <div class="tech__media">{t.data.cover && <img src={t.data.cover} alt={t.data.title} loading="lazy" />}</div>
+          <div class="tech__body">
+            <span class="tech__num">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{t.data.title}</h2>
+            <p>{t.data.excerpt}</p>
+            <span class="link-arrow">Detalii <Icon name="arrow" /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .tech { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 24px; }
+  .tech__item { display: grid; grid-template-columns: 200px 1fr; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; color: inherit; transition: box-shadow .35s, transform .35s var(--ease); }
+  .tech__item:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); color: inherit; }
+  .tech__media { background: var(--sand); min-height: 220px; }
+  .tech__media img { width: 100%; height: 100%; object-fit: cover; }
+  .tech__body { padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .tech__body h2 { font-size: 1.45rem; margin: 0; }
+  .tech__body p { margin: 0 0 8px; color: var(--muted); font-size: .96rem; }
+  .tech__num { font-family: var(--font-display); color: var(--brand); }
+  @media (max-width: 560px) { .tech__item { grid-template-columns: 1fr; } .tech__media { aspect-ratio: 16/10; min-height: 0; } }
+</style>

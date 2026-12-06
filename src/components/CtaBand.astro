@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import settings from '../data/settings.json';
+interface Props { title?: string; text?: string }
+const { title = 'Solicitați chiar astăzi o programare!', text = 'Echipa clinicii Dr. Băloi se îngrijește de siguranța și confortul pacientului în timpul procedurilor.' } = Astro.props;
+---
+<section class="cta">
+  <div class="container">
+    <div class="cta__box reveal">
+      <div class="cta__copy">
+        <span class="eyebrow">Programare</span>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--light" href="/contact#programare"><Icon name="calendar" size={18} /> Programează-te</a>
+        <a class="cta__phone" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={20} /> {settings.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { padding-block: clamp(48px, 7vw, 88px); }
+  .cta__box { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; padding: clamp(36px, 5vw, 64px); border-radius: var(--radius-lg); background: radial-gradient(120% 140% at 100% 0%, #3b63d6 0%, var(--brand) 40%, var(--brand-deep) 100%); color: #dfe6fa; }
+  .cta__box::after { content: ''; position: absolute; right: -80px; bottom: -120px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 18%); box-shadow: 0 0 0 40px rgb(255 255 255 / 4%), 0 0 0 80px rgb(255 255 255 / 3%); pointer-events: none; }
+  .cta__copy { max-width: 620px; position: relative; z-index: 1; }
+  .cta h2 { color: #fff; margin-bottom: .3em; }
+  .cta p { margin: 0; }
+  .cta .eyebrow { color: #c4d2fb; }
+  .cta__actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .cta__phone { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  .cta__phone:hover { color: #c4d2fb; }
+</style>
