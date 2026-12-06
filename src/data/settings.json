@@ -9,7 +9,7 @@
   "addressCity": "Timișoara",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Str.+Constructorilor+16+Timi%C8%99oara",
   "mapEmbed": "https://www.google.com/maps?q=Str.+Constructorilor+16,+Timi%C8%99oara&output=embed",
-  "bookingUrl": "https://endobaloi.smartgo.ro/contact",
+  "bookingUrl": "",
   "formEndpoint": "",
   "hours": [
     { "days": "Luni – Vineri", "time": "08:00 – 20:00" },
