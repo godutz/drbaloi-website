@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import settings from '../data/settings.json';
 
 interface Props { title?: string; description?: string; image?: string; noindex?: boolean; schema?: object }
-const { title, description = settings.seoDescription, image = '/images/uploads/ukUtBX5r_1656590556.jpg', noindex = false, schema } = Astro.props;
+const { title, description = settings.seoDescription, image = '/images/uploads/QF0wJ9Hm_1685108355.png', noindex = false, schema } = Astro.props;
 const fullTitle = title ? (title.includes('Dr. Băloi') ? title : `${title} | Clinica Dr. Băloi Timișoara`) : settings.seoTitle;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/', Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;

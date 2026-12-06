@@ -7,7 +7,7 @@ highlights:
   - Estetica dentară a evoluat într-un domeniu distinct în contextul modernității și își propune să redea zâmbetului aspectul estetic excelent.
   - Estetica dentară a apărut din dorința de a avea un zâmbet cât mai frumos, natural și de lungă durată.
   - Potrivit Academiei Americane de Stomatologie Cosmetică, 90% dintre persoanele care au beneficiat de proceduri de stomatologie cosmetică și-au sporit încrederea de sine.
-cover: /images/uploads/38AIaelR_1658300049.jpg
+cover: /images/uploads/q197XHnk_1656324374.jpg
 hero: /images/uploads/XCziWJgt_1658300143.jpg
 icon: sparkle
 featured: true

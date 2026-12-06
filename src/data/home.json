@@ -3,15 +3,27 @@
     "eyebrow": "Clinică stomatologică în Timișoara",
     "title": "Zâmbete complete și sănătoase, create *cu pasiune*",
     "text": "Suntem pregătiți să vă întâmpinăm în lumea stomatologică a Clinicii Dr. Băloi. Pasiunea noastră pentru zâmbete perfecte ne determină să oferim pacienților noștri rezultate de excepție, de care să se bucure pentru timp îndelungat.",
-    "image": "/images/uploads/myxT8BIi_1656590508.jpg",
+    "image": "/images/uploads/QF0wJ9Hm_1685108355.png",
     "primaryCta": "Programează o consultație",
     "secondaryCta": "Vezi tratamentele"
   },
   "stats": [
-    { "value": "2009", "label": "creăm zâmbete din" },
-    { "value": "8", "label": "specialități stomatologice" },
-    { "value": "Leica", "label": "endodonție la microscop" },
-    { "value": "MIS · S&M", "label": "implanturi premium" }
+    {
+      "value": "2009",
+      "label": "creăm zâmbete din"
+    },
+    {
+      "value": "8",
+      "label": "specialități stomatologice"
+    },
+    {
+      "value": "Leica",
+      "label": "endodonție la microscop"
+    },
+    {
+      "value": "MIS · S&M",
+      "label": "implanturi premium"
+    }
   ],
   "about": {
     "eyebrow": "Despre noi",
@@ -23,7 +35,7 @@
       "Gamă largă de servicii pentru întreaga familie;",
       "Siguranță și confort, pentru a oferi pacienților o experiență pozitivă pe scaunul medicului stomatolog."
     ],
-    "image": "/images/uploads/6sfIMvgY_1656589989.jpg"
+    "image": "/images/uploads/kae2QNFO_1656590067.jpg"
   },
   "treatments": {
     "eyebrow": "Tratamente",
@@ -39,7 +51,7 @@
       "Rezultatul final este realizat în funcție de trăsăturile individuale ale fiecărui pacient;",
       "Zâmbetul rămâne intact până se ajunge la rezultatul mult dorit de pacient, care poate îndeplini nevoile și dorințele individuale, în conformitate cu trăsăturile faciale."
     ],
-    "image": "/images/uploads/Xt8YsUgw_1656589991.jpg"
+    "image": "/images/uploads/XCziWJgt_1658300143.jpg"
   },
   "team": {
     "eyebrow": "Echipa noastră",
@@ -75,11 +87,26 @@
     "eyebrow": "Întrebări frecvente",
     "title": "Cele mai comune întrebări ale pacienților",
     "items": [
-      { "q": "Ce este tratamentul prin implant dentar?", "a": "Un implant dentar este un șurub mic de titan care înlocuiește rădăcina dintelui și este biocompatibil. Acesta este plasat în osul maxilarului și se fixează în timp (4–8 luni). Medicul dentist poate atașa o coroană, o punte sau o proteză la implant în urma perioadei de osteointegrare. Implanturile previn, de asemenea, resorbția osoasă, care este frecventă după pierderea dinților." },
-      { "q": "Care este profilul candidatului ideal pentru implant dentar?", "a": "Orice persoană cu vârste cuprinse între 18 și 80 de ani poate beneficia de tratamentul cu implanturi, atâta timp cât nu suferă de boli cardiace, hepatice, boli cronice grave, cancer sau diferite boli psihice. Există, de asemenea, anumite limitări impuse fumătorilor și persoanelor care consumă prea mult alcool. Medicul dumneavoastră vă va putea spune dacă puteți beneficia de această terapie după efectuarea testelor standard." },
-      { "q": "Care sunt contraindicațiile tratamentului cu implant dentar?", "a": "În general, contraindicațiile se datorează unor circumstanțe locale nefavorabile, cum ar fi igiena orală precară, bruxismul (scrâșnirea dinților), bolile inflamatorii cronice, dar pot fi legate și de motive mai largi, cum ar fi bolile cardiace grave, diabetul etc." },
-      { "q": "Smalțul dinților poate fi afectat în urma albirii dentare?", "a": "Albirea dinților este o procedură non-invazivă care poate fi efectuată în cabinetul stomatologic, sub atenta supraveghere a medicului. Albirea nu are niciun efect asupra sănătății dentare, fiind un tratament realizat în termeni de maximă siguranță, totul pentru a asigura confortul pacientului." },
-      { "q": "Cât timp durează efectul albirii dentare profesionale?", "a": "Pentru a vă păstra dinții cât mai albi (maximum trei ani), trebuie să practicați o igienă orală excelentă, să faceți o curățare profesională o dată la șase luni și să evitați alimentele care provoacă colorarea dinților (cafea, cola, vin roșu, gem de mure, afine etc.)." }
+      {
+        "q": "Ce este tratamentul prin implant dentar?",
+        "a": "Un implant dentar este un șurub mic de titan care înlocuiește rădăcina dintelui și este biocompatibil. Acesta este plasat în osul maxilarului și se fixează în timp (4–8 luni). Medicul dentist poate atașa o coroană, o punte sau o proteză la implant în urma perioadei de osteointegrare. Implanturile previn, de asemenea, resorbția osoasă, care este frecventă după pierderea dinților."
+      },
+      {
+        "q": "Care este profilul candidatului ideal pentru implant dentar?",
+        "a": "Orice persoană cu vârste cuprinse între 18 și 80 de ani poate beneficia de tratamentul cu implanturi, atâta timp cât nu suferă de boli cardiace, hepatice, boli cronice grave, cancer sau diferite boli psihice. Există, de asemenea, anumite limitări impuse fumătorilor și persoanelor care consumă prea mult alcool. Medicul dumneavoastră vă va putea spune dacă puteți beneficia de această terapie după efectuarea testelor standard."
+      },
+      {
+        "q": "Care sunt contraindicațiile tratamentului cu implant dentar?",
+        "a": "În general, contraindicațiile se datorează unor circumstanțe locale nefavorabile, cum ar fi igiena orală precară, bruxismul (scrâșnirea dinților), bolile inflamatorii cronice, dar pot fi legate și de motive mai largi, cum ar fi bolile cardiace grave, diabetul etc."
+      },
+      {
+        "q": "Smalțul dinților poate fi afectat în urma albirii dentare?",
+        "a": "Albirea dinților este o procedură non-invazivă care poate fi efectuată în cabinetul stomatologic, sub atenta supraveghere a medicului. Albirea nu are niciun efect asupra sănătății dentare, fiind un tratament realizat în termeni de maximă siguranță, totul pentru a asigura confortul pacientului."
+      },
+      {
+        "q": "Cât timp durează efectul albirii dentare profesionale?",
+        "a": "Pentru a vă păstra dinții cât mai albi (maximum trei ani), trebuie să practicați o igienă orală excelentă, să faceți o curățare profesională o dată la șase luni și să evitați alimentele care provoacă colorarea dinților (cafea, cola, vin roșu, gem de mure, afine etc.)."
+      }
     ]
   },
   "articles": {

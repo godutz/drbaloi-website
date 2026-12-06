@@ -2,7 +2,7 @@
 # Documentație: https://github.com/sveltia/sveltia-cms
 backend:
   name: github
-  repo: OWNER/drbaloi-website   # TODO: înlocuiește cu repo-ul real
+  repo: godutz/drbaloi-website
   branch: main
   base_url: https://sveltia-cms-auth.EXAMPLE.workers.dev   # TODO: URL-ul worker-ului de autentificare
 
