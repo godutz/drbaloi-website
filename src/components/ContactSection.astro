@@ -13,13 +13,22 @@ const { title = home.contact.title, text = home.contact.text } = Astro.props;
         <span class="eyebrow">{home.contact.eyebrow}</span>
         <h2>{title}</h2>
         <p>{text}</p>
+        {settings.whatsapp && (
+          <div class="quick">
+            <span class="quick__label">Cel mai rapid: un mesaj pe WhatsApp</span>
+            <div class="quick__opts">
+              {settings.bookingOptions.map((o) => <a class="quick__opt" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(o.message)}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> {o.label}</a>)}
+            </div>
+            <span class="quick__or">sau completați formularul</span>
+          </div>
+        )}
         <BookingForm />
       </div>
       <div class="contact-side reveal">
         <ul class="info">
           <li><span class="info__icon"><Icon name="phone" /></span><div><small>Telefon</small><a href={`tel:${settings.phoneHref}`}>{settings.phone}</a></div></li>
           <li><span class="info__icon"><Icon name="mail" /></span><div><small>E-mail</small><a href={`mailto:${settings.email}`}>{settings.email}</a></div></li>
-          <li><span class="info__icon"><Icon name="pin" /></span><div><small>Adresă</small><a href={settings.mapsUrl} target="_blank" rel="noopener">{settings.address}, {settings.addressCity}</a></div></li>
+          <li><span class="info__icon"><Icon name="pin" /></span><div><small>Adresă</small><a href={settings.mapsUrl} target="_blank" rel="noopener">{settings.address}, {settings.addressCity}</a><span class="info__note">{settings.locationNote}</span></div></li>
           <li><span class="info__icon"><Icon name="clock" /></span><div><small>Program</small>{settings.hours.map((h) => <span class="info__hours">{h.days}: {h.time}</span>)}</div></li>
         </ul>
         <ConsentEmbed kind="map" src={settings.mapEmbed} title="Harta Clinicii Dr. Băloi" />
@@ -36,5 +45,13 @@ const { title = home.contact.title, text = home.contact.text } = Astro.props;
   .info__icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; }
   .info small { display: block; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
   .info a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .info__note { display: block; margin-top: 4px; font-size: .88rem; color: var(--ink-soft); }
+  .quick { display: grid; gap: 12px; margin: 8px 0 26px; }
+  .quick__label { font-weight: 800; font-size: .9rem; }
+  .quick__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .quick__opts { grid-template-columns: 1fr; } }
+  .quick__opt { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: #e9f7ef; color: #13703a; font-weight: 700; font-size: .93rem; text-decoration: none; transition: background .2s, transform .2s; }
+  .quick__opt:hover { background: #d6f0e0; transform: translateY(-2px); }
+  .quick__or { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-top: 6px; }
   .info__hours { display: block; color: var(--ink); font-size: .93rem; }
 </style>

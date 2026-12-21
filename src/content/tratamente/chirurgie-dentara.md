@@ -13,6 +13,8 @@ icon: scalpel
 seo:
   title: Chirurgie dentară în Timișoara – extracții, sinus lift, adiție osoasă | Dr. Băloi
   description: Extracții dentare, rezecție apicală, sinus lift, adiție osoasă și chirurgie parodontală, în siguranță și fără durere. Clinica Dr. Băloi.
+doctor: Dr. Andrei Băloi
+photoBrief: "Dr. Andrei Băloi în timpul unei intervenții (piezochirurgie)"
 ---
 
 ![Chirurgie dentară](/images/uploads/D64e5xkb_1656328354.jpg)

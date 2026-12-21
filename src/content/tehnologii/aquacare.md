@@ -1,7 +1,7 @@
 ---
 title: AquaCare
-order: 5
-excerpt: AquaCare oferă un tratament dentar minim invaziv și conservator, păstrând cât mai mult din dintele natural.
+order: 6
+excerpt: Tehnologia AquaCare curăță petele și protejează smalțul dentar, minim invaziv.
 cover: /images/uploads/iYkFpHT1_1656505144.jpg
 ---
 

@@ -1,0 +1,19 @@
+---
+// Afișează poza dacă există; altfel un loc marcat, ca să se vadă ce poză trebuie făcută.
+interface Props { src?: string; brief: string; alt?: string; class?: string; ratio?: string; tag?: string }
+const { src, brief, alt = '', class: cls, ratio = '4/5', tag = 'Fotografie în curând' } = Astro.props;
+---
+{src ? (
+  <div class:list={['frame', cls]} style={`aspect-ratio:${ratio}`}><img src={src} alt={alt || brief} loading="lazy" /></div>
+) : (
+  <div class:list={['photo-slot', cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={`${tag}: ${brief}`}>
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <span class="photo-slot__tag">{tag}</span>
+    <span class="photo-slot__brief">{brief}</span>
+  </div>
+)}
+<style>
+  .photo-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px; text-align: center; border-radius: var(--radius-lg); border: 2px dashed #b9c6e8; background: repeating-linear-gradient(135deg, var(--brand-tint) 0 14px, #f1f5fd 14px 28px); color: var(--brand); }
+  .photo-slot__tag { font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .photo-slot__brief { max-width: 26ch; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.35; color: var(--ink); }
+</style>

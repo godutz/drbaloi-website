@@ -1,41 +1,42 @@
 {
   "hero": {
-    "eyebrow": "Clinică stomatologică în Timișoara",
-    "title": "Zâmbete complete și sănătoase, create *cu pasiune*",
-    "text": "Suntem pregătiți să vă întâmpinăm în lumea stomatologică a Clinicii Dr. Băloi. Pasiunea noastră pentru zâmbete perfecte ne determină să oferim pacienților noștri rezultate de excepție, de care să se bucure pentru timp îndelungat.",
-    "image": "/images/uploads/echipa-hero.jpg",
-    "primaryCta": "Programează o consultație",
+    "eyebrow": "Clinică stomatologică de familie · Timișoara & Dumbrăvița",
+    "title": "Tratăm *toată familia* ta, de la implanturi la cei mici",
+    "text": "De 18 ani facem tratamente dentare la microscop. Suntem o afacere de familie și tratăm fiecare caz ca și cum ar fi al celui mai important membru din familia noastră.",
+    "image": "/images/uploads/andra-andrei.jpg",
+    "primaryCta": "Programează-te",
     "secondaryCta": "Vezi tratamentele"
   },
   "stats": [
     {
-      "value": "2009",
-      "label": "creăm zâmbete din"
+      "value": "18 ani",
+      "label": "de tratamente dentare la microscop"
     },
     {
-      "value": "8",
-      "label": "specialități stomatologice"
+      "value": "Toată familia",
+      "label": "de la implanturi la tratamente pentru copii"
     },
     {
-      "value": "Leica",
-      "label": "endodonție la microscop"
+      "value": "Leica · Zeiss",
+      "label": "microscop și lupe pentru detalii invizibile"
     },
     {
-      "value": "MIS · S&M",
-      "label": "implanturi premium"
+      "value": "Prețuri fixe",
+      "label": "clare, pentru fiecare manoperă"
     }
   ],
   "about": {
-    "eyebrow": "Despre noi",
-    "title": "Să facem cunoștință!",
-    "text": "Suntem pregătiți să vă întâmpinăm în lumea stomatologică a Clinicii Dr. Băloi. Pasiunea noastră pentru zâmbete perfecte ne determină să oferim pacienților noștri rezultate de excepție, de care să se bucure pentru timp îndelungat.",
-    "listTitle": "Ce vă putem pune la dispoziție?",
+    "eyebrow": "Afacere de familie",
+    "title": "Tratăm fiecare pacient *ca pe cineva din familia noastră*",
+    "text": "Clinica Dr. Băloi este o afacere de familie. Ne pasionează calitatea actului medical, salvarea oricărui dinte posibil și obținerea unor rezultate estetice armonioase, pe placul fiecărui pacient în parte.",
+    "listTitle": "Ce ne definește",
     "list": [
-      "Echipă tânără, cu vastă experiență în domeniul stomatologic;",
-      "Gamă largă de servicii pentru întreaga familie;",
-      "Siguranță și confort, pentru a oferi pacienților o experiență pozitivă pe scaunul medicului stomatolog."
+      "Suntem pregătiți să tratăm toată familia ta – de la implanturi la tratamente pentru copii;",
+      "Salvăm orice dinte posibil, cu tratamente la microscop de 18 ani;",
+      "Rezultate estetice armonioase, adaptate fiecărui pacient;",
+      "Cele mai bune protocoale medicale și cea mai nouă tehnologie de pe piață."
     ],
-    "image": "/images/uploads/kae2QNFO_1656590067.jpg"
+    "image": "/images/uploads/andra-andrei-2.jpg"
   },
   "treatments": {
     "eyebrow": "Tratamente",
@@ -64,8 +65,8 @@
     "text": "Tehnologii avansate, tehnici de operare moderne, echipă cu experiență vastă în domeniul stomatologiei și, nu în ultimul rând, pasiune – tot ce este nevoie pentru rezultate de succes! Dovada muncii noastre continue stă în zâmbetele celor care au avut încredere în noi."
   },
   "kids": {
-    "eyebrow": "Pentru cei mici",
-    "title": "Vino cu cel mic în Clinica Dr. Băloi și împreună vom descoperi *comorile ascunse!*",
+    "eyebrow": "Veselie la dentist",
+    "title": "Pentru cei mici avem *Veselie la dentist*",
     "list": [
       "Echipa Dr. Băloi acordă o deosebită importanță educării copiilor în ceea ce privește o îngrijire orală corectă. Având grijă de sănătatea dentară încă de la o vârstă fragedă, putem evita viitoare afecțiuni complexe.",
       "Părinții ignoră adesea adevărata importanță a dințișorilor de lapte, considerând că problemele dentare vor dispărea odată ce aceștia vor pica, fiind înlocuiți de cei permanenți.",
@@ -81,6 +82,12 @@
       "/images/uploads/fAbEGB2S_1661419742.jpg",
       "/images/uploads/pPF3jgRf_1661419820.jpg",
       "/images/uploads/xEwf02QH_1661419890.jpg"
+    ],
+    "text": "Le facem copiilor cunoștință cu stomatologia prin joc, răbdare și multă voie bună. Frica și anxietatea nu au loc la noi – iar părinții află cum să aibă grijă de dințișorii de lapte, care asigură sănătatea danturii viitorului adult.",
+    "instagramLabel": "Urmărește-ne pe Instagram @veselie_la_dentist",
+    "photoBriefs": [
+      "Copil cu oglinda la ochi",
+      "Momente de la Veselie la dentist"
     ]
   },
   "faq": {
@@ -116,6 +123,26 @@
   "contact": {
     "eyebrow": "Programare",
     "title": "Este atât de ușor să luați legătura cu noi!",
-    "text": "Lăsați-ne un mesaj și vă sunăm noi pentru a stabili ora potrivită, sau sunați direct la clinică."
+    "text": "Scrie-ne pe WhatsApp sau pe e-mail și îți răspundem personal, ori sună direct la clinică. Suntem pe ultima stradă din Timișoara, la limita cu Dumbrăvița."
+  },
+  "branches": {
+    "eyebrow": "Specialiști pe fiecare ramură",
+    "title": "Fiecare tratament, *în mâinile potrivite*",
+    "text": "De la estetică dentară și tratamente pentru copii până la endodonție la microscop și implantologie – fiecare ramură are medicul ei dedicat."
+  },
+  "tech": {
+    "eyebrow": "Dotări",
+    "title": "Pasionați de protocoale medicale și de *cea mai nouă tehnologie*",
+    "text": "Face parte din plăcerea noastră să lucrăm mereu cu cele mai noi tehnologii de pe piață – pentru tratamente mai precise, mai blânde și cu o vindecare mai rapidă."
+  },
+  "prices": {
+    "eyebrow": "Transparență",
+    "title": "Prețuri fixe și clare pentru fiecare manoperă",
+    "text": "Vi le prezentăm individual, la consultație, pentru că e posibil să nu cunoașteți încă toate etapele de care aveți nevoie. Așa știți de la început ce urmează și cât costă – fără surprize.",
+    "cta": "Vezi lista de prețuri"
+  },
+  "reviews": {
+    "eyebrow": "Recenzii Google",
+    "title": "Ce spun *pacienții noștri*"
   }
 }

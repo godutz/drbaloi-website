@@ -14,6 +14,8 @@ featured: true
 seo:
   title: Tratament de canal la microscop în Timișoara | Endodonție Dr. Băloi
   description: Endodonție la microscop Leica – salvăm dintele de la extracție. Tratamente de canal precise, sub anestezie, fără durere.
+doctor: Dr. Andrei Băloi
+photoBrief: "Dr. Andrei Băloi lucrând la microscopul Leica"
 ---
 
 ![Endodonție](/images/uploads/PBt3eA8W_1658301076.jpg)

@@ -43,7 +43,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'MedicalProcedure', 
           )}
           {prices.length > 0 && (
             <div class="aside__box">
-              <h4>Tarife orientative</h4>
+              <h4>Tarife</h4>
               <ul class="mini-prices">{prices.map((p) => <li><span>{p.service}</span><b>{p.price}</b></li>)}</ul>
               <a class="link-arrow" href="/tarife">Toate tarifele <Icon name="arrow" /></a>
             </div>

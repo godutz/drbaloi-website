@@ -11,10 +11,16 @@ import ContactSection from '../components/ContactSection.astro';
 import home from '../data/home.json';
 import settings from '../data/settings.json';
 import { accent } from '../lib/utils';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import recenzii from '../data/recenzii.json';
 
 const byOrder = (a: any, b: any) => a.data.order - b.data.order;
 const tratamente = (await getCollection('tratamente')).sort(byOrder);
-const featured = tratamente.filter((t) => t.data.featured).slice(0, 2);
+const featured = tratamente.filter((t) => t.data.featured);
+const branchOrder = ['estetica-dentara', 'endodontie', 'implantologie', 'pedodontie'];
+const branches = branchOrder.map((id) => tratamente.find((t) => t.id === id)).filter(Boolean) as typeof tratamente;
+const tehnologii = (await getCollection('tehnologii')).sort(byOrder);
+const techIcons = ['microscope', 'sparkle', 'shield', 'tooth', 'check', 'sparkle', 'scalpel', 'implant'];
 const echipa = (await getCollection('echipa')).sort(byOrder);
 const cazuri = (await getCollection('cazuri')).sort(byOrder).slice(0, 3);
 const articole = (await getCollection('articole', (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
@@ -25,37 +31,55 @@ const articleHref = (id: string) => `/articole/${id}`;
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <span class="eyebrow">{home.hero.eyebrow}</span>
-        <h1 set:html={accent(home.hero.title)} />
-        <p class="lead">{home.hero.text}</p>
-        <div class="hero__actions">
-          <a class="btn" href="/contact#programare"><Icon name="calendar" size={18} /> {home.hero.primaryCta}</a>
+        <span class="eyebrow reveal">{home.hero.eyebrow}</span>
+        <h1 class="reveal" style="--d:.08s" set:html={accent(home.hero.title)} />
+        <p class="lead reveal" style="--d:.16s">{home.hero.text}</p>
+        <div class="hero__actions reveal" style="--d:.24s">
+          <a class="btn btn--wa" href="/contact#programare"><Icon name="whatsapp" size={20} /> {home.hero.primaryCta}</a>
           <a class="btn btn--ghost" href="/tratamente">{home.hero.secondaryCta}</a>
         </div>
-        <ul class="hero__trust">
+        <ul class="hero__trust reveal" style="--d:.32s">
           <li><Icon name="phone" size={18} /><a href={`tel:${settings.phoneHref}`}>{settings.phone}</a></li>
-          <li><Icon name="clock" size={18} />L–V {settings.hours[0].time}</li>
+          <li><Icon name="pin" size={18} />{settings.area}</li>
         </ul>
       </div>
-      <div class="hero__media">
-        <div class="hero__img"><img src={home.hero.image} alt="Echipa Clinicii Dr. Băloi" fetchpriority="high" /></div>
-        <div class="hero__badge hero__badge--a"><span class="hero__badge-icon"><Icon name="microscope" size={22} /></span><span><b>Endodonție</b>la microscop Leica</span></div>
-        <div class="hero__badge hero__badge--b"><b>{settings.since}</b><span>creăm zâmbete<br />în Timișoara</span></div>
+      <div class="hero__media reveal reveal--zoom">
+        <div class="hero__img"><img src={home.hero.image} alt="Dr. Andra Băloi și Dr. Andrei Băloi" fetchpriority="high" /></div>
+        <div class="hero__badge hero__badge--a"><span class="hero__badge-icon"><Icon name="microscope" size={22} /></span><span><b>Tratamente la microscop</b>Leica · lupe Zeiss</span></div>
+        <div class="hero__badge hero__badge--b"><b>18 ani</b><span>afacere de familie<br />din {settings.since}</span></div>
       </div>
     </div>
   </section>
 
   <!-- STATS -->
   <section class="stats">
-    <div class="container stats__grid">
+    <div class="container stats__grid" data-stagger>
       {home.stats.map((s) => (<div class="stats__item reveal"><strong>{s.value}</strong><span>{s.label}</span></div>))}
+    </div>
+  </section>
+
+  <!-- FAMILIE -->
+  <section class="section section--cream">
+    <div class="container split">
+      <div class="about__media reveal reveal--left">
+        <div class="frame ratio-4x5"><img src={home.about.image} alt="Dr. Andra Băloi și Dr. Andrei Băloi" loading="lazy" data-parallax="0.05" /></div>
+        <div class="about__since"><b>din {settings.since}</b><span>o familie care are grijă de familia ta</span></div>
+      </div>
+      <div class="reveal reveal--right">
+        <span class="eyebrow">{home.about.eyebrow}</span>
+        <h2 set:html={accent(home.about.title)} />
+        <p class="lead">{home.about.text}</p>
+        <h3 class="about__list-title">{home.about.listTitle}</h3>
+        <ul class="checklist">{home.about.list.map((l) => <li>{l}</li>)}</ul>
+        <a class="link-arrow" href="/despre-noi">Povestea noastră <Icon name="arrow" /></a>
+      </div>
     </div>
   </section>
 
   <!-- TREATMENTS -->
   <section class="section">
     <div class="container">
-      <div class="section-head section-head--split">
+      <div class="section-head section-head--split reveal">
         <div>
           <span class="eyebrow">{home.treatments.eyebrow}</span>
           <h2>{home.treatments.title}</h2>
@@ -63,72 +87,110 @@ const articleHref = (id: string) => `/articole/${id}`;
         </div>
         <a class="btn btn--ghost" href="/tarife">Vezi tarifele</a>
       </div>
-      <div class="grid grid-4">
+      <div class="grid grid-4" data-stagger>
         {tratamente.map((t, i) => <TreatmentCard href={`/tratamente/${t.id}`} title={t.data.title} tagline={t.data.tagline} icon={t.data.icon} cover={t.data.cover} index={i} />)}
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section section--cream">
-    <div class="container split">
-      <div class="about__media reveal">
-        <div class="frame ratio-4x5"><img src={home.about.image} alt="Clinica Dr. Băloi" loading="lazy" /></div>
-        <div class="about__since"><b>din {settings.since}</b><span>Devotament și pasiune pentru zâmbete perfecte</span></div>
+  <!-- PRETURI FIXE -->
+  <section class="prices">
+    <div class="container prices__inner reveal reveal--zoom">
+      <span class="prices__icon"><Icon name="check" size={30} /></span>
+      <div>
+        <span class="eyebrow">{home.prices.eyebrow}</span>
+        <h2>{home.prices.title}</h2>
+        <p>{home.prices.text}</p>
       </div>
-      <div class="reveal">
-        <span class="eyebrow">{home.about.eyebrow}</span>
-        <h2>{home.about.title}</h2>
-        <p class="lead">{home.about.text}</p>
-        <h3 class="about__list-title">{home.about.listTitle}</h3>
-        <ul class="checklist">{home.about.list.map((l) => <li>{l}</li>)}</ul>
-        <a class="link-arrow" href="/despre-noi">Descoperă clinica <Icon name="arrow" /></a>
-      </div>
+      <a class="btn btn--light" href="/tarife">{home.prices.cta} <Icon name="arrow" size={18} /></a>
     </div>
   </section>
 
-  <!-- FEATURED TREATMENTS -->
+  <!-- RAMURI: cate un medic pe fiecare ramura -->
   <section class="section">
-    <div class="container feature-stack">
-      {featured.map((t, i) => (
-        <article class:list={['split', { 'split--rev': i % 2 === 1 }]}>
-          <div class="frame ratio-4x3 reveal"><img src={t.data.cover} alt={t.data.title} loading="lazy" /></div>
-          <div class="reveal">
-            <span class="eyebrow">{t.data.title}</span>
-            <h2>{t.data.tagline}</h2>
-            <p class="lead">{t.data.intro}</p>
-            <ul class="checklist">{t.data.highlights.map((h) => <li>{h}</li>)}</ul>
-            <a class="btn" href={`/tratamente/${t.id}`}>Află mai multe <Icon name="arrow" size={18} /></a>
-          </div>
-        </article>
-      ))}
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">{home.branches.eyebrow}</span>
+        <h2 set:html={accent(home.branches.title)} />
+        <p class="lead" style="margin-inline:auto">{home.branches.text}</p>
+      </div>
+      <div class="feature-stack">
+        {branches.map((t, i) => (
+          <article class:list={['split', { 'split--rev': i % 2 === 1 }]}>
+            <div class:list={['reveal', i % 2 === 1 ? 'reveal--right' : 'reveal--left']}>
+              <PhotoSlot src={t.data.doctorPhoto} brief={t.data.photoBrief || t.data.title} alt={`${t.data.doctor} – ${t.data.title}`} ratio="4/4.6" />
+            </div>
+            <div class:list={['reveal', i % 2 === 1 ? 'reveal--left' : 'reveal--right']}>
+              <span class="eyebrow">{t.data.title}{t.data.doctor && <> · {t.data.doctor}</>}</span>
+              <h2>{t.data.tagline}</h2>
+              <p class="lead">{t.data.intro}</p>
+              <ul class="checklist">{t.data.highlights.map((h) => <li>{h}</li>)}</ul>
+              <div class="branch__actions">
+                <a class="btn" href={`/tratamente/${t.id}`}>Află mai multe <Icon name="arrow" size={18} /></a>
+                <a class="btn btn--ghost" href="/contact#programare"><Icon name="whatsapp" size={18} /> Programează-te</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- STUDIO FOTO -->
-  <section class="section section--ink studio">
-    <div class="container split">
-      <div class="reveal">
-        <span class="eyebrow">{home.studio.eyebrow}</span>
-        <h2>{home.studio.title}</h2>
-        <p class="lead" style="color:#c9d0e0">{home.studio.text}</p>
-        <ol class="studio__steps">{home.studio.list.map((l, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{l}</li>)}</ol>
-        <a class="btn btn--light" href="/contact#programare">Programează o ședință foto</a>
+  <!-- DOTARI -->
+  <section class="section section--ink tech">
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <span class="eyebrow">{home.tech.eyebrow}</span>
+          <h2 set:html={accent(home.tech.title)} />
+          <p class="lead" style="color:#c9d0e0">{home.tech.text}</p>
+        </div>
+        <a class="btn btn--light" href="/tehnologii">Toate dotările</a>
       </div>
-      <div class="frame ratio-4x5 reveal"><img src={home.studio.image} alt="Studio foto Dr. Băloi" loading="lazy" /></div>
+      <ul class="tech__grid" data-stagger>
+        {tehnologii.map((t, i) => (
+          <li class="reveal">
+            <a href={`/tehnologii/${t.id}`}>
+              <span class="tech__icon"><Icon name={techIcons[i % techIcons.length]} size={22} /></span>
+              <b>{t.data.title}</b>
+              <span>{t.data.excerpt}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <!-- TEAM -->
   <section class="section">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center reveal">
         <span class="eyebrow">{home.team.eyebrow}</span>
         <h2>{home.team.title}</h2>
         <p class="lead" style="margin-inline:auto">{home.team.text}</p>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3" data-stagger>
         {echipa.map((m) => <TeamCard name={m.data.name} role={m.data.role} photo={m.data.photo} specialties={m.data.specialties} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- VESELIE LA DENTIST -->
+  <section class="section kids" id="veselie-la-dentist">
+    <div class="container split">
+      <div class="reveal reveal--left">
+        <span class="eyebrow">{home.kids.eyebrow}</span>
+        <h2 set:html={accent(home.kids.title)} />
+        <p class="lead">{home.kids.text}</p>
+        <ul class="kids__list">{home.kids.list.slice(0, 2).map((l) => <li>{l}</li>)}</ul>
+        <div class="branch__actions">
+          <a class="btn btn--insta" href={settings.kidsInstagram} target="_blank" rel="noopener"><Icon name="instagram" size={18} /> {home.kids.instagramLabel}</a>
+          <a class="btn btn--ghost" href="/tratamente/pedodontie">Pedodonție <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+      <div class="kids__gallery reveal reveal--right">
+        {home.kids.photoBriefs.map((b) => <PhotoSlot brief={b} ratio="1/1" class="kids__slot" />)}
+        {home.kids.gallery.slice(0, 4).map((src) => <div class="kids__img"><img src={src} alt="Copii la Clinica Dr. Băloi" loading="lazy" /></div>)}
       </div>
     </div>
   </section>
@@ -136,7 +198,7 @@ const articleHref = (id: string) => `/articole/${id}`;
   <!-- CASES -->
   <section class="section section--tint">
     <div class="container">
-      <div class="section-head section-head--split">
+      <div class="section-head section-head--split reveal">
         <div>
           <span class="eyebrow">{home.cases.eyebrow}</span>
           <h2 set:html={accent(home.cases.title)} />
@@ -144,37 +206,50 @@ const articleHref = (id: string) => `/articole/${id}`;
         </div>
         <a class="btn btn--ghost" href="/cazuri">Toate cazurile</a>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3" data-stagger>
         {cazuri.map((c) => <CaseCard href={`/cazuri/${c.id}`} title={c.data.title} before={c.data.before[0]} after={c.data.after[0]} />)}
       </div>
     </div>
   </section>
 
-  <!-- KIDS -->
-  <section class="section kids">
-    <div class="container split">
-      <div class="reveal">
-        <span class="eyebrow">{home.kids.eyebrow}</span>
-        <h2 set:html={accent(home.kids.title)} />
-        <ul class="kids__list">{home.kids.list.map((l) => <li>{l}</li>)}</ul>
-        <a class="btn" href="/tratamente/pedodontie">Pedodonție <Icon name="arrow" size={18} /></a>
+  <!-- RECENZII -->
+  <section class="section reviews">
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <span class="eyebrow">{home.reviews.eyebrow}</span>
+          <h2 set:html={accent(home.reviews.title)} />
+        </div>
+        <a class="btn btn--ghost" href={recenzii.googleUrl || settings.mapsUrl} target="_blank" rel="noopener">Toate recenziile pe Google</a>
       </div>
-      <div class="kids__gallery reveal">
-        {home.kids.gallery.slice(0, 6).map((src) => <div class="kids__img"><img src={src} alt="Copii la Clinica Dr. Băloi" loading="lazy" /></div>)}
-      </div>
+      {recenzii.items.length > 0 ? (
+        <ul class="reviews__grid" data-stagger>
+          {recenzii.items.map((r) => (
+            <li class="review reveal">
+              <span class="review__stars" aria-label={`${r.rating || 5} din 5 stele`}>{'★'.repeat(r.rating || 5)}</span>
+              <p>„{r.text}”</p>
+              <b>{r.name}</b>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="reviews__empty reveal">
+          <PhotoSlot tag="Recenzii în curând" brief="Aici apar 6 recenzii alese de pe Google Maps" ratio="21/5" />
+        </div>
+      )}
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="section section--cream">
     <div class="container split faq-split">
-      <div class="reveal">
+      <div class="reveal reveal--left">
         <span class="eyebrow">{home.faq.eyebrow}</span>
         <h2>{home.faq.title}</h2>
-        <p class="lead">Nu găsiți răspunsul căutat? Sunați-ne și vă lămurim orice nelămurire.</p>
+        <p class="lead">Nu găsiți răspunsul căutat? Scrieți-ne pe WhatsApp sau sunați-ne și vă lămurim orice nelămurire.</p>
         <a class="btn btn--ghost" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={18} /> {settings.phone}</a>
       </div>
-      <div class="reveal"><Faq items={home.faq.items} /></div>
+      <div class="reveal reveal--right"><Faq items={home.faq.items} /></div>
     </div>
   </section>
 
@@ -182,14 +257,14 @@ const articleHref = (id: string) => `/articole/${id}`;
   {articole.length > 0 && (
     <section class="section">
       <div class="container">
-        <div class="section-head section-head--split">
+        <div class="section-head section-head--split reveal">
           <div>
             <span class="eyebrow">{home.articles.eyebrow}</span>
             <h2>{home.articles.title}</h2>
           </div>
           <a class="btn btn--ghost" href="/articole">Toate articolele</a>
         </div>
-        <div class="grid grid-3">
+        <div class="grid grid-3" data-stagger>
           {articole.map((a) => <ArticleCard href={articleHref(a.id)} title={a.data.title} excerpt={a.data.excerpt} cover={a.data.cover} category={a.data.category} date={a.data.date} />)}
         </div>
       </div>
@@ -265,9 +340,34 @@ const articleHref = (id: string) => `/articole/${id}`;
   .kids__list li { padding: 16px 20px; background: #fff; border-radius: var(--radius); border: 1px solid #f2e1dc; }
   .kids__gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .kids__img { aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: var(--rose); }
-  .kids__img:nth-child(2), .kids__img:nth-child(5) { transform: translateY(24px); }
+  .kids__gallery > :nth-child(2), .kids__gallery > :nth-child(5) { transform: translateY(24px); }
   .kids__img img { width: 100%; height: 100%; object-fit: cover; }
 
   .faq-split { align-items: start; }
+  .branch__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .prices { padding: 0 0 clamp(56px, 7vw, 96px); }
+  .prices__inner { display: grid; grid-template-columns: auto 1fr auto; gap: 28px 36px; align-items: center; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius-lg); background: linear-gradient(120deg, var(--brand-deep), var(--brand)); color: #dfe6fa; box-shadow: var(--shadow-lg); }
+  .prices__inner h2 { color: #fff; margin: .2em 0 .35em; font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+  .prices__inner p { margin: 0; max-width: 62ch; }
+  .prices__inner .eyebrow { color: #b9c9f4; }
+  .prices__icon { width: 72px; height: 72px; border-radius: 22px; background: rgb(255 255 255 / 12%); color: #fff; display: grid; place-items: center; }
+  @media (max-width: 860px) { .prices__inner { grid-template-columns: 1fr; } }
+  .tech__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 1024px) { .tech__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .tech__grid { grid-template-columns: 1fr; } }
+  .tech__grid a { height: 100%; display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: var(--radius); background: rgb(255 255 255 / 5%); border: 1px solid rgb(255 255 255 / 10%); color: #c9d0e0; text-decoration: none; font-size: .9rem; transition: background .3s, transform .3s; }
+  .tech__grid a:hover { background: rgb(255 255 255 / 10%); transform: translateY(-4px); }
+  .tech__grid b { color: #fff; font-size: 1.05rem; }
+  .tech__icon { width: 46px; height: 46px; border-radius: 14px; background: rgb(159 181 239 / 16%); color: #9fb5ef; display: grid; place-items: center; margin-bottom: 6px; }
+  .btn--insta { background: linear-gradient(120deg, #f58529, #dd2a7b 50%, #8134af); border-color: transparent; }
+  .kids__gallery :global(.kids__slot) { border-radius: var(--radius); padding: 14px; }
+  .kids__gallery :global(.kids__slot .photo-slot__brief) { font-size: .9rem; }
+  .kids__gallery :global(.kids__slot svg) { width: 28px; height: 28px; }
+  .reviews__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 960px) { .reviews__grid { grid-template-columns: 1fr; } }
+  .review { padding: 28px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; gap: 12px; align-content: start; }
+  .review p { margin: 0; color: var(--ink-soft); }
+  .review__stars { color: #f5b301; letter-spacing: 2px; }
+
 
 </style>

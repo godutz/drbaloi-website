@@ -50,6 +50,15 @@ collections:
           - { name: addressCity, label: Localitate, widget: string }
           - { name: mapsUrl, label: Link Google Maps, widget: string }
           - { name: mapEmbed, label: Link hartă încorporată, widget: string }
+          - { name: area, label: Zona deservită, widget: string, required: false }
+          - { name: locationNote, label: Notă despre locație, widget: string, required: false }
+          - { name: kidsInstagram, label: Instagram Veselie la dentist, widget: string, required: false }
+          - name: bookingOptions
+            label: Mesaje WhatsApp gata scrise (butonul Programează-te)
+            widget: list
+            fields:
+              - { name: label, label: Text buton, widget: string }
+              - { name: message, label: Mesaj trimis, widget: text }
           - { name: whatsapp, label: "WhatsApp (număr în format internațional, fără + și spații, ex. 40771574378)", widget: string, required: false }
           - { name: bookingUrl, label: Link programare online (opțional), widget: string, required: false }
           - { name: formEndpoint, label: Endpoint formular (Formspree / Web3Forms; gol = trimite prin e-mail), widget: string, required: false }
@@ -122,6 +131,34 @@ collections:
               - { name: text, label: Text, widget: text }
               - { name: list, label: Pași, widget: list, field: { name: item, label: Pas, widget: text } }
               - { name: image, label: Imagine, widget: image }
+          - name: prices
+            label: Prețuri fixe (bandă)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: cta, label: Text buton, widget: string }
+          - name: branches
+            label: Specialiști pe ramuri (titlu secțiune)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: tech
+            label: Dotări (titlu secțiune)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: reviews
+            label: Recenzii (titlu secțiune)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Supratitlu, widget: string }
+              - { name: title, label: Titlu, widget: string }
           - name: team
             label: Echipa (titlu secțiune)
             widget: object
@@ -137,11 +174,14 @@ collections:
               - { name: title, label: Titlu, widget: string }
               - { name: text, label: Text, widget: text }
           - name: kids
-            label: Secțiunea pentru copii
+            label: Veselie la dentist (copii)
             widget: object
             fields:
               - { name: eyebrow, label: Supratitlu, widget: string }
               - { name: title, label: Titlu, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: instagramLabel, label: Text buton Instagram, widget: string }
+              - { name: photoBriefs, label: "Locuri pentru poze noi (șterge un rând după ce adaugi poza în galerie)", widget: list, required: false, field: { name: b, label: Descriere, widget: string } }
               - { name: list, label: Paragrafe, widget: list, field: { name: item, label: Paragraf, widget: text } }
               - { name: gallery, label: Galerie foto, widget: list, field: { name: image, label: Imagine, widget: image } }
           - name: faq
@@ -170,6 +210,21 @@ collections:
               - { name: eyebrow, label: Supratitlu, widget: string }
               - { name: title, label: Titlu, widget: string }
               - { name: text, label: Text, widget: text }
+
+      - name: recenzii
+        label: Recenzii Google
+        file: src/data/recenzii.json
+        format: json
+        fields:
+          - { name: googleUrl, label: Link către recenziile de pe Google Maps, widget: string, required: false }
+          - name: items
+            label: Recenzii afișate
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Nume, widget: string }
+              - { name: rating, label: Stele, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { name: text, label: Text recenzie, widget: text }
 
       - name: despre
         label: Despre noi
@@ -238,6 +293,9 @@ collections:
         default: tooth
         options: [tooth, implant, sparkle, shield, scalpel, microscope, child, gum, crown, star]
       - { name: featured, label: Evidențiat pe pagina principală, widget: boolean, default: false }
+      - { name: doctor, label: Medicul pe această ramură, widget: string, required: false }
+      - { name: doctorPhoto, label: Poză cu medicul (apare pe pagina principală), widget: image, required: false }
+      - { name: photoBrief, label: Descrierea pozei de făcut (apare cât timp lipsește poza), widget: string, required: false }
       - name: seo
         label: SEO
         widget: object

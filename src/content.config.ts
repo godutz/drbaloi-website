@@ -18,6 +18,9 @@ const tratamente = defineCollection({
     hero: z.string().optional(),
     icon: z.string().default('tooth'),
     featured: z.boolean().default(false),
+    doctor: z.string().optional(),
+    doctorPhoto: z.string().optional(),
+    photoBrief: z.string().optional(),
     seo,
   }),
 });

@@ -20,7 +20,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 <div class="topbar">
   <div class="container topbar__inner">
-    <span class="topbar__item"><Icon name="pin" size={16} /> {settings.address}, {settings.addressCity}</span>
+    <span class="topbar__item"><Icon name="pin" size={16} /> {settings.address}, {settings.addressCity} · aproape de Dumbrăvița</span>
     <span class="topbar__item topbar__hours"><Icon name="clock" size={16} /> L–V {settings.hours[0].time}</span>
     <a class="topbar__item topbar__phone" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={16} /> {settings.phone}</a>
   </div>
@@ -47,7 +47,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       </ul>
     </nav>
     <div class="header__cta">
-      <a class="btn btn--sm" href="/contact#programare"><Icon name="calendar" size={18} /> Programare</a>
+      <a class="btn btn--sm" href="/contact#programare"><Icon name="whatsapp" size={18} /> Programează-te</a>
       <button class="burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mobile-nav" data-burger>
         <Icon name="menu" size={26} />
       </button>
@@ -68,7 +68,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       </ul>
       <div class="mobile__actions">
         <a class="btn" href={`tel:${settings.phoneHref}`}><Icon name="phone" size={18} /> {settings.phone}</a>
-        {settings.whatsapp ? <a class="btn btn--ghost" href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Scrie-ne pe WhatsApp</a> : <a class="btn btn--ghost" href="/contact#programare">Cere o programare</a>}
+        <a class="btn btn--ghost" href="/contact#programare"><Icon name="whatsapp" size={18} /> Programează-te</a>
       </div>
     </nav>
   </div>

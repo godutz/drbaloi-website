@@ -13,6 +13,8 @@ icon: shield
 seo:
   title: Profilaxie dentară – detartraj, Air-flow, periaj profesional | Dr. Băloi
   description: Igienizare profesională în Timișoara – detartraj ultrasonic, Air-flow AquaCare și periaj profesional. Prevenim caria și boala parodontală.
+doctor: Dr. Andra Băloi
+photoBrief: "Igienizare profesională în cabinet (medic + pacient)"
 ---
 
 ![Profilaxie dentară](/images/uploads/q197XHnk_1656324374.jpg)

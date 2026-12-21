@@ -1,7 +1,7 @@
 ---
 title: Microscop dentar Leica
-order: 2
-excerpt: Microscopul dentar este utilizat într-o varietate de tratamente stomatologice, inclusiv în chirurgia endodontică (rezecții apicale și altele).
+order: 1
+excerpt: Tratamente la microscop de 18 ani – vedem în interiorul dintelui detalii imposibil de observat altfel, ca să salvăm orice dinte posibil.
 cover: /images/uploads/7feoT8SU_1658308190.jpg
 ---
 

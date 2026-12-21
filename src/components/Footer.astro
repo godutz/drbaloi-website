@@ -38,7 +38,7 @@ const social = Object.entries(settings.social).filter(([, url]) => url);
       <h3>Contact</h3>
       <a href={`tel:${settings.phoneHref}`} class="footer__phone">{settings.phone}</a>
       <a href={`mailto:${settings.email}`}>{settings.email}</a>
-      <a href={settings.mapsUrl} target="_blank" rel="noopener">{settings.address},<br />{settings.addressCity}</a>
+      <a href={settings.mapsUrl} target="_blank" rel="noopener">{settings.address},<br />{settings.addressCity}</a><span class="footer__area">Pentru pacienții din Timișoara și Dumbrăvița</span>
       <dl class="footer__hours">
         {settings.hours.map((h) => (<><dt>{h.days}</dt><dd>{h.time}</dd></>))}
       </dl>
@@ -56,6 +56,7 @@ const social = Object.entries(settings.social).filter(([, url]) => url);
   </div>
 </footer>
 <style>
+  .footer__area { display: block; margin-top: 8px; font-size: .88rem; opacity: .75; }
   .footer { background: var(--ink); color: #aab3c8; padding: clamp(64px, 8vw, 96px) 0 0; font-size: .95rem; }
   .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 48px; }
   @media (max-width: 980px) { .footer__grid { grid-template-columns: 1fr 1fr; } }

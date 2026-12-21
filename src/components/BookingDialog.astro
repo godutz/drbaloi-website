@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+import settings from '../data/settings.json';
+const wa = (msg?: string) => `https://wa.me/${settings.whatsapp}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
+---
+<dialog class="book" data-book-dialog aria-labelledby="book-title">
+  <button type="button" class="book__close" data-book-close aria-label="Închide"><Icon name="close" size={22} /></button>
+  <span class="book__icon"><Icon name="whatsapp" size={28} /></span>
+  <h2 id="book-title">Programează-te pe WhatsApp</h2>
+  <p>Alege un mesaj – se deschide WhatsApp cu textul gata scris, tu doar apeși <b>Trimite</b>. Îți răspundem personal cât mai repede.</p>
+  <div class="book__options">
+    {settings.bookingOptions.map((o) => (
+      <a class="book__opt" href={wa(o.message)} target="_blank" rel="noopener" data-book-pick>
+        <span>{o.label}</span><Icon name="arrow" size={18} />
+      </a>
+    ))}
+    <a class="book__opt book__opt--plain" href={wa()} target="_blank" rel="noopener" data-book-pick><span>Altceva – scriu eu mesajul</span><Icon name="arrow" size={18} /></a>
+  </div>
+  <div class="book__alt">
+    <a href={`tel:${settings.phoneHref}`}><Icon name="phone" size={18} /> {settings.phone}</a>
+    <a href={`mailto:${settings.email}`}><Icon name="mail" size={18} /> {settings.email}</a>
+  </div>
+</dialog>
+
+<button type="button" class="book-cta" data-book-open aria-haspopup="dialog">
+  <Icon name="whatsapp" size={22} /><span>Programează-te</span>
+</button>
+
+<style is:global>
+  .book { width: min(460px, calc(100vw - 24px)); border: 0; border-radius: 28px; padding: 34px 28px 26px; box-shadow: 0 40px 90px -20px rgba(19, 32, 61, .45); color: var(--ink); }
+  .book::backdrop { background: rgba(19, 32, 61, .5); backdrop-filter: blur(3px); }
+  .book[open] { animation: book-in .35s var(--ease); }
+  @keyframes book-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+  .book h2 { font-size: 1.6rem; margin: 14px 0 8px; }
+  .book p { margin: 0 0 20px; color: var(--ink-soft); font-size: .95rem; }
+  .book__icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: #e5f6ec; color: #1fa855; }
+  .book__close { position: absolute; right: 14px; top: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--cream); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+  .book__options { display: grid; gap: 10px; }
+  .book__opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #1fa855; color: #fff; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s; }
+  .book__opt:hover { background: #178a45; transform: translateX(4px); }
+  .book__opt--plain { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+  .book__opt--plain:hover { background: var(--cream); }
+  .book__alt { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .9rem; font-weight: 600; }
+  .book__alt a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-soft); text-decoration: none; }
+  .book-cta { position: fixed; right: 20px; bottom: 20px; z-index: 75; display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px 15px 18px; border: 0; border-radius: 999px; background: #1fa855; color: #fff; font: 700 1rem/1 var(--font-body); cursor: pointer; box-shadow: 0 18px 40px -12px rgba(31, 168, 85, .7); animation: book-pulse 2.8s ease-in-out infinite; }
+  .book-cta:hover { background: #178a45; }
+  @keyframes book-pulse { 0%, 100% { box-shadow: 0 18px 40px -12px rgba(31, 168, 85, .7), 0 0 0 0 rgba(31, 168, 85, .35); } 50% { box-shadow: 0 18px 40px -12px rgba(31, 168, 85, .7), 0 0 0 12px rgba(31, 168, 85, 0); } }
+  @media (max-width: 720px) { .book-cta { right: 14px; bottom: 14px; padding: 14px 18px 14px 15px; } }
+  @media (prefers-reduced-motion: reduce) { .book-cta { animation: none; } }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-book-dialog]');
+  if (dlg) {
+    const open = () => { dlg.showModal(); };
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-book-open]')) { e.preventDefault(); open(); return; }
+      const a = t.closest<HTMLAnchorElement>('a[href$="/contact#programare"], a[href="#programeaza"]');
+      if (a && !a.hasAttribute('data-nobook')) { e.preventDefault(); open(); return; }
+      if (t.closest('[data-book-close]') || t.closest('[data-book-pick]') || t === dlg) dlg.close();
+    });
+  }
+</script>

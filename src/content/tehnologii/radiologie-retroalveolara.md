@@ -1,7 +1,7 @@
 ---
-title: Radiologie retroalveolară
-order: 1
-excerpt: Medicii stomatologi de astăzi folosesc radiologia digitală pentru a evalua, diagnostica și trata problemele de sănătate orală.
+title: Radiologie digitală
+order: 5
+excerpt: Diagnostic rapid și minim invaziv, cu o doză de radiație redusă și imagini clare pe loc.
 cover: /images/uploads/KbAUpxvl_1658308054.jpg
 ---
 

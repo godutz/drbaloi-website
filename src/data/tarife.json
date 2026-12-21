@@ -1,6 +1,6 @@
 {
   "title": "Tarife",
-  "intro": "Prețurile sunt orientative. Planul de tratament final și costul exact se stabilesc în cadrul consultației, în funcție de fiecare caz în parte.",
+  "intro": "Avem prețuri fixe și clare pentru fiecare manoperă. Vi le prezentăm individual, în cadrul consultației, pentru că este posibil să nu cunoașteți încă toate etapele de care aveți nevoie – așa știți de la început exact ce urmează și cât costă.",
   "note": "",
   "categories": [
     {
@@ -19,6 +19,10 @@
           "price": "50 RON"
         },
         {
+          "service": "Scanare digitală",
+          "price": "250 RON"
+        },
+        {
           "service": "Terapie laser",
           "price": "100 RON / ședință"
         },
@@ -32,8 +36,12 @@
       "name": "Profilaxie",
       "items": [
         {
-          "service": "Detartraj ultrasunete + Air-flow + periaj profesional",
+          "service": "Igienizare profesională",
           "price": "350 RON"
+        },
+        {
+          "service": "Airflow profesional",
+          "price": "150 RON"
         },
         {
           "service": "Sigilare dinte permanent",
@@ -99,7 +107,11 @@
       "items": [
         {
           "service": "Implant dentar (S&M) PRAMA / MIS",
-          "price": "600 EUR"
+          "price": "550 EUR"
+        },
+        {
+          "service": "Descoperire implant",
+          "price": "50 EUR"
         },
         {
           "service": "Extracție dinte monoradicular",

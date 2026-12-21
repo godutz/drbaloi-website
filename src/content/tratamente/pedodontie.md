@@ -14,6 +14,8 @@ featured: true
 seo:
   title: Stomatologie pentru copii (pedodonție) în Timișoara | Dr. Băloi
   description: Medic pedodont în Timișoara – sigilări, fluorizări, tratamente pentru dinții de lapte, într-un mediu prietenos pentru cei mici.
+doctor: Dr. Andra Băloi
+photoBrief: "Dr. Andra Băloi cu un copil – ideal o îmbrățișare"
 ---
 
 ![Pedodonție](/images/uploads/gP7NhYCm_1657867201.jpg)

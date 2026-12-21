@@ -14,6 +14,8 @@ featured: true
 seo:
   title: Implant dentar în Timișoara – MIS și Sweden & Martina | Dr. Băloi
   description: Implanturi dentare MIS și Sweden & Martina, planificare pe computer-tomograf și ghid chirurgical. Clinica Dr. Băloi, Timișoara.
+doctor: Dr. Andrei Băloi
+photoBrief: "Dr. Andrei Băloi cu un implant dentar în mână"
 ---
 
 ![Implant dentar](/images/uploads/AVcru3aK_1656067740.jpg)

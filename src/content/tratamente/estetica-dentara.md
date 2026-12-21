@@ -14,6 +14,8 @@ featured: true
 seo:
   title: Estetică dentară, fațete și albire în Timișoara | Dr. Băloi
   description: Fațete dentare din ceramică și zirconiu, albire profesională și Smile Design cu Mock-up. Clinica Dr. Băloi, Timișoara.
+doctor: Dr. Andra Băloi
+photoBrief: "Dr. Andra Băloi, portret simplu, zâmbet larg"
 ---
 
 ![Estetică dentară](/images/uploads/iR2uVo57_1658300217.jpg)

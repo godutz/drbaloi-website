@@ -1,7 +1,7 @@
 ---
 title: Piezochirurgie
-order: 4
-excerpt: Un instrument piezoelectric care, cu ajutorul microvibrațiilor ultrasonice, extirpă osul cu precizie, evitând țesuturile moi.
+order: 7
+excerpt: Microvibrații ultrasonice care lucrează precis pe os și protejează țesuturile moi – vindecare mai ușoară după intervenții.
 cover: /images/uploads/uIeftjx3_1656504422.jpg
 ---
 

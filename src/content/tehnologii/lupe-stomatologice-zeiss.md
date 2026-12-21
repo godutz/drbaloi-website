@@ -1,7 +1,7 @@
 ---
 title: Lupe stomatologice Zeiss
-order: 3
-excerpt: Lupele dentare sunt dispozitive optice de mărire care permit medicului să vadă mult mai clar cele mai mici detalii.
+order: 2
+excerpt: Permit observarea detaliilor care nu se văd cu ochiul liber, pentru lucrări precise în fiecare tratament.
 cover: /images/uploads/4C58s6cv_1658308259.jpg
 ---
 

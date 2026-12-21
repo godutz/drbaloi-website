@@ -13,6 +13,8 @@ icon: gum
 seo:
   title: Tratament parodontoză în Timișoara | Parodontologie Dr. Băloi
   description: Diagnostic și tratament pentru boala parodontală – chiuretaj, terapie laser, chirurgie parodontală. Clinica Dr. Băloi, Timișoara.
+doctor: Dr. Andrei Băloi
+photoBrief: "Tratament cu laserul dentar"
 ---
 
 ![Parodontologie](/images/uploads/DbVopcPi_1656333608.jpg)

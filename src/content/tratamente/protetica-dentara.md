@@ -13,6 +13,8 @@ icon: crown
 seo:
   title: Coroane, punți și proteze dentare în Timișoara | Dr. Băloi
   description: Coroane din zirconiu și metalo-ceramice, fațete, inlay/onlay și proteze dentare. Protetică dentară la Clinica Dr. Băloi, Timișoara.
+doctor: Dr. Andra Băloi
+photoBrief: "Scanare cu scanerul intraoral TRIOS / lucrare protetică"
 ---
 
 ![Protetică dentară](/images/uploads/4MiGYg1n_1658301377.jpg)

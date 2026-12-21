@@ -13,9 +13,18 @@
   "bookingUrl": "",
   "formEndpoint": "",
   "hours": [
-    { "days": "Luni – Vineri", "time": "08:00 – 20:00" },
-    { "days": "Sâmbătă", "time": "11:00 – 16:00 (doar cu programare)" },
-    { "days": "Duminică", "time": "Închis" }
+    {
+      "days": "Luni – Vineri",
+      "time": "08:00 – 20:00"
+    },
+    {
+      "days": "Sâmbătă",
+      "time": "11:00 – 16:00 (doar cu programare)"
+    },
+    {
+      "days": "Duminică",
+      "time": "Închis"
+    }
   ],
   "social": {
     "instagram": "https://www.instagram.com",
@@ -24,5 +33,26 @@
   },
   "since": "2009",
   "seoTitle": "Clinica Dr. Băloi – clinică stomatologică în Timișoara",
-  "seoDescription": "Clinica stomatologică Dr. Băloi din Timișoara: implantologie, estetică dentară, endodonție la microscop, pedodonție, profilaxie și protetică. Programează-te la 0771-574-378."
+  "seoDescription": "Clinica stomatologică Dr. Băloi – stomatologie de familie în Timișoara și Dumbrăvița: tratamente la microscop de 18 ani, implanturi, estetică dentară și pedodonție (Veselie la dentist).",
+  "area": "Timișoara și Dumbrăvița",
+  "locationNote": "Suntem pe ultima stradă din Timișoara, la limita cu Dumbrăvița – la îndemână pentru pacienții din ambele zone.",
+  "kidsInstagram": "https://www.instagram.com/veselie_la_dentist/",
+  "bookingOptions": [
+    {
+      "label": "Vreau o consultație",
+      "message": "Bună ziua! Aș dori să programez o consultație."
+    },
+    {
+      "label": "Am o urgență dentară",
+      "message": "Bună ziua! Am o urgență dentară și aș avea nevoie de o programare cât mai curând."
+    },
+    {
+      "label": "Programare pentru copil",
+      "message": "Bună ziua! Aș dori o programare pentru copilul meu (Veselie la dentist)."
+    },
+    {
+      "label": "Igienizare profesională",
+      "message": "Bună ziua! Aș dori o programare pentru igienizare profesională."
+    }
+  ]
 }
